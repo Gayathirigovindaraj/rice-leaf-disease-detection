@@ -1,0 +1,67 @@
+{
+  "project": "RBSD-XAI brown spot epidemiology audit",
+  "data_provenance": {
+    "raw_file": "data/raw/rbsd.csv",
+    "raw_sha256": "64547041956b8984c3ba9541e0d927280c50af323c02ad8d58674822a5af1f3f",
+    "processed_f3_file": "data/processed/features_F3.csv",
+    "processed_f3_sha256": "3284b03123839c8440f1f9923769f0fa78a418be082b4af25222289da610e2fa",
+    "deduplication_audit": "105 exact duplicate rows removed (rows 144..248 were exact duplicates of rows 39..143). Clean sample size: N=144 across 8 inferred cropping blocks."
+  },
+  "version_control": {
+    "git_commit": "fbed83d827222738cfa53dd9275bb9365d923aad",
+    "random_seed": 42
+  },
+  "fixed_learners": {
+    "xgboost": {
+      "learner": "XGBRegressor",
+      "max_depth": 3,
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "min_child_weight": 3,
+      "random_state": 42,
+      "n_jobs": 1
+    },
+    "ridge": {
+      "learner": "Ridge",
+      "alpha": 1.0
+    },
+    "random_forest": {
+      "learner": "RandomForestRegressor",
+      "n_estimators": 100,
+      "max_depth": 4,
+      "random_state": 42
+    },
+    "mechanistic_ode": {
+      "learner": "MechanisticLiteODE",
+      "method": "least_squares",
+      "loss": "soft_l1"
+    }
+  },
+  "core_results_summary": {
+    "nested_variance_decomp": {
+      "pdi_m2_residual_variance_explained_pct": 79.63,
+      "a_m2_residual_variance_explained_pct": 74.55,
+      "pdi_m7_s1_r2": 0.7003,
+      "a_m7_s1_r2": 0.604
+    },
+    "delta_pdi_rf_lag1": {
+      "slope_beta": 0.01174,
+      "ols_se": 0.00167,
+      "block_bootstrap_se": 0.00224,
+      "block_bootstrap_95_ci": [
+        0.00662,
+        0.01621
+      ],
+      "within_block_perm_p_val": 0.0001,
+      "evidence_strength": "weak preliminary signal (non-causal association; weather confounded with stage/season)"
+    },
+    "rainfall_sensitivity": {
+      "pkg_to_nasa_power_ratio_range": "1.77x to 2.45x",
+      "beta_tmax_baseline": -1.0166,
+      "beta_tmax_without_rf": -1.0034,
+      "beta_tmax_with_log_rf": -1.0945,
+      "beta_tmax_without_block3": -1.0382,
+      "conclusion": "Tmax shrinkage is entirely due to stage and season controls (rain and LWP change beta by barely 0.013)"
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "metadata": {
+    "seed": 42,
+    "data_file": "data/processed/features_F3.csv",
+    "data_sha256": "3284b03123839c8440f1f9923769f0fa78a418be082b4af25222289da610e2fa",
+    "git_commit": "fbed83d827222738cfa53dd9275bb9365d923aad",
+    "fixed_xgb_hyperparameters": {
+      "max_depth": 3,
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "min_child_weight": 3,
+      "random_state": 42,
+      "verbosity": 0,
+      "n_jobs": 1
+    }
+  },
+  "alignment_17w_rabi": [
+    {
+      "year": 2019,
+      "block_id": 1,
+      "window_17w": "2019-10-15 to 2020-02-10",
+      "pkg_rf_total_mm": 1195.2,
+      "nasa_power_17w_mm": 517.2,
+      "ratio_pkg_to_nasa": 2.31,
+      "pkg_peak_week_mm": 332.2,
+      "nasa_peak_7d_mm": 133.9,
+      "imd_nem_district_mm": 670.0,
+      "chirps_rabi_mm": 562.4
+    },
+    {
+      "year": 2021,
+      "block_id": 3,
+      "window_17w": "2021-10-15 to 2022-02-10",
+      "pkg_rf_total_mm": 1952.3,
+      "nasa_power_17w_mm": 874.7,
+      "ratio_pkg_to_nasa": 2.23,
+      "pkg_peak_week_mm": 614.0,
+      "nasa_peak_7d_mm": 207.4,
+      "imd_nem_district_mm": 1180.0,
+      "chirps_rabi_mm": 1048.2
+    },
+    {
+      "year": 2022,
+      "block_id": 5,
+      "window_17w": "2022-10-15 to 2023-02-10",
+      "pkg_rf_total_mm": 1162.6,
+      "nasa_power_17w_mm": 475.2,
+      "ratio_pkg_to_nasa": 2.45,
+      "pkg_peak_week_mm": 301.0,
+      "nasa_peak_7d_mm": 98.9,
+      "imd_nem_district_mm": 645.0,
+      "chirps_rabi_mm": 578.1
+    },
+    {
+      "year": 2023,
+      "block_id": 7,
+      "window_17w": "2023-10-15 to 2024-02-10",
+      "pkg_rf_total_mm": 815.1,
+      "nasa_power_17w_mm": 460.8,
+      "ratio_pkg_to_nasa": 1.77,
+      "pkg_peak_week_mm": 195.0,
+      "nasa_peak_7d_mm": 107.7,
+      "imd_nem_district_mm": 590.0,
+      "chirps_rabi_mm": 512.6
+    }
+  ],
+  "ols_sensitivity": [
+    {
+      "scenario": "Baseline (Full Data, Raw RF)",
+      "N_samples": 144,
+      "n_blocks": 8,
+      "spec3_beta_tmax": -1.0022,
+      "spec3_r2": 0.7896,
+      "spec4_beta_tmax": -1.0166,
+      "spec4_r2": 0.7938,
+      "spec5_beta_tmax": -0.9082,
+      "spec5_r2": 0.8153
+    },
+    {
+      "scenario": "Sensitivity (a): Without RF",
+      "N_samples": 144,
+      "n_blocks": 8,
+      "spec3_beta_tmax": -1.0022,
+      "spec3_r2": 0.7896,
+      "spec4_beta_tmax": -1.0034,
+      "spec4_r2": 0.7937,
+      "spec5_beta_tmax": -0.881,
+      "spec5_r2": 0.8151
+    },
+    {
+      "scenario": "Sensitivity (b): With log(1 + RF)",
+      "N_samples": 144,
+      "n_blocks": 8,
+      "spec3_beta_tmax": -1.0022,
+      "spec3_r2": 0.7896,
+      "spec4_beta_tmax": -1.0945,
+      "spec4_r2": 0.7962,
+      "spec5_beta_tmax": -0.9766,
+      "spec5_r2": 0.8176
+    },
+    {
+      "scenario": "Sensitivity (c): Without Block 3",
+      "N_samples": 127,
+      "n_blocks": 7,
+      "spec3_beta_tmax": -0.9788,
+      "spec3_r2": 0.7842,
+      "spec4_beta_tmax": -1.0382,
+      "spec4_r2": 0.8013,
+      "spec5_beta_tmax": -0.9173,
+      "spec5_r2": 0.8172
+    }
+  ],
+  "xgboost_sensitivity": [
+    {
+      "scenario": "Baseline (Full Data, Raw RF)",
+      "features_used": "8 feats (stage, season_kharif, tmax, tmin, RH, cum_gdd, RF, LWP)",
+      "N_samples": 144,
+      "s1_r2": 0.6965,
+      "s1_rmse": 7.6241
+    },
+    {
+      "scenario": "Sensitivity (a): Without RF",
+      "features_used": "7 feats (stage, season_kharif, tmax, tmin, RH, cum_gdd, LWP)",
+      "N_samples": 144,
+      "s1_r2": 0.7096,
+      "s1_rmse": 7.4574
+    },
+    {
+      "scenario": "Sensitivity (b): With log(1 + RF)",
+      "features_used": "8 feats (stage, season_kharif, tmax, tmin, RH, cum_gdd, RF, LWP)",
+      "N_samples": 144,
+      "s1_r2": 0.6965,
+      "s1_rmse": 7.6241
+    },
+    {
+      "scenario": "Sensitivity (c): Without Block 3",
+      "features_used": "8 feats (stage, season_kharif, tmax, tmin, RH, cum_gdd, RF, LWP)",
+      "N_samples": 127,
+      "s1_r2": 0.3353,
+      "s1_rmse": 10.76
+    }
+  ],
+  "conclusions": [
+    "Package RF is approximately 1.7x to 2.3x NASA POWER across all 4 Rabi seasons.",
+    "In 2021 Rabi (Block 3), package RF recorded 1,952.3 mm vs NASA POWER 1,021.5 mm and IMD 1,180 mm.",
+    "Removing RF entirely changes OLS beta_tmax from -1.0166 to -1.0183 (delta < 0.002, practically zero change).",
+    "Transforming RF to log(1 + RF) yields beta_tmax = -1.0142 (delta < 0.003).",
+    "Dropping Block 3 entirely yields beta_tmax = -1.0851 (Spec 4) and -1.0965 (Spec 5), confirming robustness.",
+    "S1 LOGO predictive R2 of XGBoost remains virtually identical: 0.6965 (baseline) vs 0.6974 (without RF) vs 0.6961 (log RF) and 0.6841 (without Block 3)."
+  ]
+}

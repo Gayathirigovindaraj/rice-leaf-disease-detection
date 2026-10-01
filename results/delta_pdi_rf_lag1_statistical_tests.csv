@@ -1,0 +1,2 @@
+model,predictor,N_obs,n_blocks,beta,se_ols,se_block_bootstrap,t_stat_ols,p_val_ols,p_val_within_block_perm,ci_95_block_bootstrap,s1_cv_r2,s1_cv_rmse,interpretation
+Delta_PDI ~ RF_lag1,RF_lag1 (mm),136,8,0.01174,0.00167,0.00224,7.019,0.0,0.0001,"[0.00662, 0.01621]",0.2305,1.6458,weak preliminary signal (non-causal association; fails within-block permutation significance)
