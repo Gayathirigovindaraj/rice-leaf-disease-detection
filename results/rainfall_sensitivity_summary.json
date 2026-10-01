@@ -3,7 +3,7 @@
     "seed": 42,
     "data_file": "data/processed/features_F3.csv",
     "data_sha256": "3284b03123839c8440f1f9923769f0fa78a418be082b4af25222289da610e2fa",
-    "git_commit": "fbed83d827222738cfa53dd9275bb9365d923aad",
+    "git_commit": "b1f3124fa1d7a88acf60fad8a0c8add0f0b04bfb",
     "fixed_xgb_hyperparameters": {
       "max_depth": 3,
       "n_estimators": 100,

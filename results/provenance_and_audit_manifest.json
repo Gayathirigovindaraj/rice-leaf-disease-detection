@@ -8,7 +8,7 @@
     "deduplication_audit": "105 exact duplicate rows removed (rows 144..248 were exact duplicates of rows 39..143). Clean sample size: N=144 across 8 inferred cropping blocks."
   },
   "version_control": {
-    "git_commit": "fbed83d827222738cfa53dd9275bb9365d923aad",
+    "git_commit": "b1f3124fa1d7a88acf60fad8a0c8add0f0b04bfb",
     "random_seed": 42
   },
   "fixed_learners": {
