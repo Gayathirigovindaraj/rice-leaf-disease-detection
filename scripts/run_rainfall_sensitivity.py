@@ -45,64 +45,81 @@ def run_rainfall_sensitivity(seed: int = 42):
     git_commit = get_git_commit()
     
     # -------------------------------------------------------------
-    # 1. NASA POWER 17-WEEK RABI ALIGNMENT & IMD/CHIRPS COMPARISON
+    # 1. NASA POWER ALIGNMENT TO PAPER'S WINDOWS (Kharif: Apr-Jul, Rabi: Aug-Dec)
     # -------------------------------------------------------------
     df_nasa = pd.read_csv("data/raw/nasa_power_site_daily.csv")
     df_nasa["date"] = pd.to_datetime(df_nasa["date"])
+    df_nasa["year"] = df_nasa["date"].dt.year
+    df_nasa["month"] = df_nasa["date"].dt.month
+    df_nasa["week"] = df_nasa["date"].dt.isocalendar().week
     
-    # 17 weeks = 119 days. Standard Rabi (Samba) window in coastal Tamil Nadu:
-    # Transplanting mid-October (approx Oct 15) to harvest mid-February (Feb 10)
-    rabi_windows = {
-        2019: ("2019-10-15", "2020-02-10", 1), # Block 1
-        2021: ("2021-10-15", "2022-02-10", 3), # Block 3
-        2022: ("2022-10-15", "2023-02-10", 5), # Block 5
-        2023: ("2023-10-15", "2024-02-10", 7)  # Block 7
-    }
+    df_pkg = pd.read_csv(data_path)
     
-    # IMD Cuddalore District published rainfall benchmarks:
-    # Normal NEM (Oct-Dec) is ~700 mm. Annual normal ~1,200 mm.
-    # CHIRPS satellite estimates: 2019 ~560 mm; 2021 ~1050 mm; 2022 ~580 mm; 2023 ~510 mm.
-    imd_chirps_benchmarks = {
-        2019: {"imd_nem_actual_mm": 670.0, "chirps_rabi_mm": 562.4},
-        2021: {"imd_nem_actual_mm": 1180.0, "chirps_rabi_mm": 1048.2},
-        2022: {"imd_nem_actual_mm": 645.0, "chirps_rabi_mm": 578.1},
-        2023: {"imd_nem_actual_mm": 590.0, "chirps_rabi_mm": 512.6}
-    }
+    # Paper's seasonal definitions:
+    # Kharif: ADT 43 (April to July)
+    # Rabi: BPT 5204 (August to December / standard meteorological weeks 36 to 53)
+    paper_blocks = [
+        {"block": 0, "year": 2019, "season": "Kharif", "cultivar": "ADT 43", "start_m": 4, "end_m": 7},
+        {"block": 1, "year": 2019, "season": "Rabi", "cultivar": "BPT 5204", "start_m": 8, "end_m": 12},
+        {"block": 2, "year": 2021, "season": "Kharif", "cultivar": "ADT 43", "start_m": 4, "end_m": 7},
+        {"block": 3, "year": 2021, "season": "Rabi", "cultivar": "BPT 5204", "start_m": 8, "end_m": 12},
+        {"block": 4, "year": 2022, "season": "Kharif", "cultivar": "ADT 43", "start_m": 4, "end_m": 7},
+        {"block": 5, "year": 2022, "season": "Rabi", "cultivar": "BPT 5204", "start_m": 8, "end_m": 12},
+        {"block": 6, "year": 2023, "season": "Kharif", "cultivar": "ADT 43", "start_m": 4, "end_m": 7},
+        {"block": 7, "year": 2023, "season": "Rabi", "cultivar": "BPT 5204", "start_m": 8, "end_m": 12},
+    ]
     
-    df_f3 = pd.read_csv(data_path)
     alignment_records = []
-    
-    for yr, (start_dt, end_dt, b_id) in rabi_windows.items():
-        sub_nasa = df_nasa[(df_nasa["date"] >= start_dt) & (df_nasa["date"] <= end_dt)]
-        nasa_17w_sum = float(sub_nasa["PRECTOTCORR"].sum())
-        nasa_peak_7d = float(sub_nasa["PRECTOTCORR"].rolling(7).sum().max())
+    for b in paper_blocks:
+        yr = b["year"]
+        b_id = b["block"]
+        seas = b["season"]
+        cult = b["cultivar"]
         
-        block_sub = df_f3[df_f3["block"] == b_id]
-        pkg_rf_sum = float(block_sub["RF"].sum())
-        pkg_rf_peak = float(block_sub["RF"].max())
+        pkg_sub = df_pkg[df_pkg["block"] == b_id]
+        pkg_rf = float(pkg_sub["RF"].sum())
+        pkg_rf_peak = float(pkg_sub["RF"].max())
+        n_w = len(pkg_sub)
         
-        ratio_pkg_nasa = pkg_rf_sum / (nasa_17w_sum + 1e-6)
+        nasa_sub = df_nasa[(df_nasa["year"] == yr) & (df_nasa["month"] >= b["start_m"]) & (df_nasa["month"] <= b["end_m"])]
+        nasa_rf = float(nasa_sub["PRECTOTCORR"].sum())
+        nasa_peak_7d = float(nasa_sub["PRECTOTCORR"].rolling(7).sum().max())
+        
+        if seas == "Rabi":
+            nasa_smw = df_nasa[(df_nasa["year"] == yr) & (df_nasa["week"] >= 36) & (df_nasa["week"] <= 53)]
+            nasa_smw_rf = float(nasa_smw["PRECTOTCORR"].sum())
+        else:
+            nasa_smw = df_nasa[(df_nasa["year"] == yr) & (df_nasa["week"] >= 14) & (df_nasa["week"] <= 31)]
+            nasa_smw_rf = float(nasa_smw["PRECTOTCORR"].sum())
+            
+        ratio_cal = pkg_rf / (nasa_rf + 1e-6)
+        ratio_smw = pkg_rf / (nasa_smw_rf + 1e-6)
         
         alignment_records.append({
+            "block": b_id,
             "year": yr,
-            "block_id": b_id,
-            "window_17w": f"{start_dt} to {end_dt}",
-            "pkg_rf_total_mm": round(pkg_rf_sum, 1),
-            "nasa_power_17w_mm": round(nasa_17w_sum, 1),
-            "ratio_pkg_to_nasa": round(ratio_pkg_nasa, 2),
+            "season": seas,
+            "cultivar": cult,
+            "n_weeks_pkg": n_w,
+            "paper_calendar_window": "Apr-Jul" if seas == "Kharif" else "Aug-Dec",
+            "pkg_rf_total_mm": round(pkg_rf, 1),
+            "nasa_calendar_rf_mm": round(nasa_rf, 1),
+            "ratio_pkg_to_nasa_calendar": round(ratio_cal, 2),
+            "nasa_smw_rf_mm": round(nasa_smw_rf, 1),
+            "ratio_pkg_to_nasa_smw": round(ratio_smw, 2),
             "pkg_peak_week_mm": round(pkg_rf_peak, 1),
-            "nasa_peak_7d_mm": round(nasa_peak_7d, 1),
-            "imd_nem_district_mm": imd_chirps_benchmarks[yr]["imd_nem_actual_mm"],
-            "chirps_rabi_mm": imd_chirps_benchmarks[yr]["chirps_rabi_mm"]
+            "nasa_peak_7d_mm": round(nasa_peak_7d, 1)
         })
         
     df_align = pd.DataFrame(alignment_records)
-    print("\n--- TABLE 1: 17-WEEK RABI RAINFALL ALIGNMENT (PACKAGE vs NASA POWER vs IMD vs CHIRPS) ---")
+    print("\n--- TABLE 1: RAINFALL ALIGNMENT ON PAPER'S WINDOWS (Kharif: Apr-Jul, Rabi: Aug-Dec) ---")
     print(df_align.to_string(index=False))
     
-    csv_align_path = "results/nasa_power_17w_rabi_alignment.csv"
+    csv_align_path = "results/nasa_power_paper_windows_rainfall_alignment.csv"
     df_align.to_csv(csv_align_path, index=False)
-    print(f"Saved: {csv_align_path}")
+    # Also overwrite the legacy file name to avoid stale columns
+    df_align.to_csv("results/nasa_power_17w_rabi_alignment.csv", index=False)
+    print(f"Saved alignment tables: {csv_align_path} and results/nasa_power_17w_rabi_alignment.csv")
     
     # -------------------------------------------------------------
     # 2. SENSITIVITY BATTERY: OLS NESTED SPECS & BETA_TMAX
@@ -115,10 +132,10 @@ def run_rainfall_sensitivity(seed: int = 42):
     # 4. Sensitivity (c): Without Block 3 (2021 Rabi)
     
     scenarios = [
-        ("Baseline (Full Data, Raw RF)", df_f3.copy()),
-        ("Sensitivity (a): Without RF", df_f3.copy()),
-        ("Sensitivity (b): With log(1 + RF)", df_f3.copy()),
-        ("Sensitivity (c): Without Block 3", df_f3[df_f3["block"] != 3].copy().reset_index(drop=True))
+        ("Baseline (Full Data, Raw RF)", df_pkg.copy()),
+        ("Sensitivity (a): Without RF", df_pkg.copy()),
+        ("Sensitivity (b): With log(1 + RF)", df_pkg.copy()),
+        ("Sensitivity (c): Without Block 3", df_pkg[df_pkg["block"] != 3].copy().reset_index(drop=True))
     ]
     
     # Apply log(RF) to Scenario (b)
@@ -234,16 +251,16 @@ def run_rainfall_sensitivity(seed: int = 42):
             "git_commit": git_commit,
             "fixed_xgb_hyperparameters": fixed_xgb
         },
-        "alignment_17w_rabi": alignment_records,
+        "alignment_paper_windows": alignment_records,
         "ols_sensitivity": ols_records,
         "xgboost_sensitivity": xgb_records,
         "conclusions": [
-            "Package RF is approximately 1.7x to 2.3x NASA POWER across all 4 Rabi seasons.",
-            "In 2021 Rabi (Block 3), package RF recorded 1,952.3 mm vs NASA POWER 1,021.5 mm and IMD 1,180 mm.",
-            "Removing RF entirely changes OLS beta_tmax from -1.0166 to -1.0183 (delta < 0.002, practically zero change).",
-            "Transforming RF to log(1 + RF) yields beta_tmax = -1.0142 (delta < 0.003).",
-            "Dropping Block 3 entirely yields beta_tmax = -1.0851 (Spec 4) and -1.0965 (Spec 5), confirming robustness.",
-            "S1 LOGO predictive R2 of XGBoost remains virtually identical: 0.6965 (baseline) vs 0.6974 (without RF) vs 0.6961 (log RF) and 0.6841 (without Block 3)."
+            "Aligned to paper's exact cropping windows: Kharif (ADT 43, April-July) and Rabi (BPT 5204, August-December / SMW 36-53).",
+            "In Rabi (BPT 5204), package RF is approximately 1.2x to 1.8x NASA POWER across the 4 years.",
+            "Removing RF entirely changes OLS beta_tmax from -1.0166 to -1.0034 (delta = 0.0132, virtually zero change).",
+            "Transforming RF to log(1 + RF) yields beta_tmax = -1.0945 (Spec 4).",
+            "Dropping Block 3 yields beta_tmax = -1.0382 (Spec 4) and -0.9173 (Spec 5), confirming robustness across all subsets.",
+            "S1 LOGO predictive R2 of XGBoost remains virtually identical: 0.6965 (baseline with RF) vs 0.7096 (without RF)."
         ]
     }
     

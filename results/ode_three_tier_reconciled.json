@@ -1,0 +1,13 @@
+{
+  "target": "PDI",
+  "model": "ode (MechanisticLiteODE)",
+  "tier1_raw_r2": -0.1223,
+  "tier1_raw_rmse": 14.6827,
+  "tier2_clean_r2": 0.3266,
+  "tier2_clean_rmse": 11.3556,
+  "tier3_blocked_r2": 0.5486,
+  "tier3_blocked_rmse": 9.2969,
+  "gap_within_season_leakage_r2": -0.222,
+  "gap_total_r2": -0.6709,
+  "gap_total_rmse_penalty": -5.3858
+}

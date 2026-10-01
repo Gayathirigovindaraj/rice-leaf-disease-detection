@@ -1,0 +1,225 @@
+{
+  "metadata": {
+    "data_path": "data/processed/features_F3.csv",
+    "data_sha256": "3284b03123839c8440f1f9923769f0fa78a418be082b4af25222289da610e2fa",
+    "git_commit": "069f3b766d248f79f656ef9519a9479e5b26cd72",
+    "fixed_xgb": {
+      "max_depth": 3,
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "min_child_weight": 3,
+      "random_state": 42,
+      "verbosity": 0,
+      "n_jobs": 1
+    },
+    "features_core": [
+      "stage",
+      "season_kharif",
+      "tmax",
+      "tmin",
+      "RH",
+      "cum_gdd",
+      "RF",
+      "LWP"
+    ]
+  },
+  "per_block_s1": [
+    {
+      "block": 0,
+      "year": 2019,
+      "season": "Kharif",
+      "cultivar": "ADT 43",
+      "n_weeks": 22,
+      "pdi_mean": 13.84,
+      "pdi_max": 28.45,
+      "out_of_fold_rmse": 4.493,
+      "out_of_fold_mae": 3.779,
+      "out_of_fold_bias": -3.779,
+      "within_block_r2": 0.3182
+    },
+    {
+      "block": 1,
+      "year": 2019,
+      "season": "Rabi",
+      "cultivar": "BPT 5204",
+      "n_weeks": 17,
+      "pdi_mean": 35.19,
+      "pdi_max": 45.87,
+      "out_of_fold_rmse": 15.824,
+      "out_of_fold_mae": 14.255,
+      "out_of_fold_bias": -14.255,
+      "within_block_r2": -1.8747
+    },
+    {
+      "block": 2,
+      "year": 2021,
+      "season": "Kharif",
+      "cultivar": "ADT 43",
+      "n_weeks": 18,
+      "pdi_mean": 9.76,
+      "pdi_max": 14.06,
+      "out_of_fold_rmse": 3.779,
+      "out_of_fold_mae": 3.351,
+      "out_of_fold_bias": 3.32,
+      "within_block_r2": -0.8194
+    },
+    {
+      "block": 3,
+      "year": 2021,
+      "season": "Rabi",
+      "cultivar": "BPT 5204",
+      "n_weeks": 17,
+      "pdi_mean": 26.2,
+      "pdi_max": 46.54,
+      "out_of_fold_rmse": 5.273,
+      "out_of_fold_mae": 4.071,
+      "out_of_fold_bias": 0.767,
+      "within_block_r2": 0.8931
+    },
+    {
+      "block": 4,
+      "year": 2022,
+      "season": "Kharif",
+      "cultivar": "ADT 43",
+      "n_weeks": 18,
+      "pdi_mean": 13.37,
+      "pdi_max": 22.87,
+      "out_of_fold_rmse": 4.989,
+      "out_of_fold_mae": 4.492,
+      "out_of_fold_bias": -1.772,
+      "within_block_r2": 0.2137
+    },
+    {
+      "block": 5,
+      "year": 2022,
+      "season": "Rabi",
+      "cultivar": "BPT 5204",
+      "n_weeks": 17,
+      "pdi_mean": 25.09,
+      "pdi_max": 49.56,
+      "out_of_fold_rmse": 5.428,
+      "out_of_fold_mae": 4.292,
+      "out_of_fold_bias": 0.884,
+      "within_block_r2": 0.8952
+    },
+    {
+      "block": 6,
+      "year": 2023,
+      "season": "Kharif",
+      "cultivar": "ADT 43",
+      "n_weeks": 18,
+      "pdi_mean": 8.76,
+      "pdi_max": 20.31,
+      "out_of_fold_rmse": 9.293,
+      "out_of_fold_mae": 6.336,
+      "out_of_fold_bias": 5.733,
+      "within_block_r2": -1.0453
+    },
+    {
+      "block": 7,
+      "year": 2023,
+      "season": "Rabi",
+      "cultivar": "BPT 5204",
+      "n_weeks": 17,
+      "pdi_mean": 21.88,
+      "pdi_max": 43.56,
+      "out_of_fold_rmse": 5.066,
+      "out_of_fold_mae": 3.932,
+      "out_of_fold_bias": 3.87,
+      "within_block_r2": 0.893
+    }
+  ],
+  "lobo_sensitivity": [
+    {
+      "omitted_block": "None (Full Dataset)",
+      "omitted_year_season": "All 8 Blocks Included",
+      "N_samples": 144,
+      "s1_r2": 0.6965,
+      "s1_rmse": 7.6241,
+      "delta_r2_vs_full": 0.0,
+      "spec4_beta_tmax": -1.0166,
+      "spec5_beta_tmax": -0.9082
+    },
+    {
+      "omitted_block": "Omit Block 0",
+      "omitted_year_season": "2019 Kharif",
+      "N_samples": 122,
+      "s1_r2": 0.7171,
+      "s1_rmse": 7.8028,
+      "delta_r2_vs_full": 0.0207,
+      "spec4_beta_tmax": -1.1402,
+      "spec5_beta_tmax": -0.4978
+    },
+    {
+      "omitted_block": "Omit Block 1",
+      "omitted_year_season": "2019 Rabi",
+      "N_samples": 127,
+      "s1_r2": 0.6254,
+      "s1_rmse": 7.8662,
+      "delta_r2_vs_full": -0.0711,
+      "spec4_beta_tmax": -1.0987,
+      "spec5_beta_tmax": -1.0827
+    },
+    {
+      "omitted_block": "Omit Block 2",
+      "omitted_year_season": "2021 Kharif",
+      "N_samples": 126,
+      "s1_r2": 0.7414,
+      "s1_rmse": 7.2646,
+      "delta_r2_vs_full": 0.045,
+      "spec4_beta_tmax": -0.853,
+      "spec5_beta_tmax": -0.7106
+    },
+    {
+      "omitted_block": "Omit Block 3",
+      "omitted_year_season": "2021 Rabi",
+      "N_samples": 127,
+      "s1_r2": 0.3353,
+      "s1_rmse": 10.76,
+      "delta_r2_vs_full": -0.3611,
+      "spec4_beta_tmax": -1.0382,
+      "spec5_beta_tmax": -0.9173
+    },
+    {
+      "omitted_block": "Omit Block 4",
+      "omitted_year_season": "2022 Kharif",
+      "N_samples": 126,
+      "s1_r2": 0.7001,
+      "s1_rmse": 7.9234,
+      "delta_r2_vs_full": 0.0037,
+      "spec4_beta_tmax": -0.8832,
+      "spec5_beta_tmax": -0.8573
+    },
+    {
+      "omitted_block": "Omit Block 5",
+      "omitted_year_season": "2022 Rabi",
+      "N_samples": 127,
+      "s1_r2": 0.7138,
+      "s1_rmse": 7.05,
+      "delta_r2_vs_full": 0.0173,
+      "spec4_beta_tmax": -1.2007,
+      "spec5_beta_tmax": -1.0784
+    },
+    {
+      "omitted_block": "Omit Block 6",
+      "omitted_year_season": "2023 Kharif",
+      "N_samples": 126,
+      "s1_r2": 0.7037,
+      "s1_rmse": 7.6219,
+      "delta_r2_vs_full": 0.0072,
+      "spec4_beta_tmax": -1.0915,
+      "spec5_beta_tmax": -0.8719
+    },
+    {
+      "omitted_block": "Omit Block 7",
+      "omitted_year_season": "2023 Rabi",
+      "N_samples": 127,
+      "s1_r2": 0.6,
+      "s1_rmse": 8.571,
+      "delta_r2_vs_full": -0.0965,
+      "spec4_beta_tmax": -0.6145,
+      "spec5_beta_tmax": -0.5937
+    }
+  ],
+  "conclusion": "Cross-validation skill is highly fragile and sensitive to individual block omissions: dropping Block 3 drops S1 R2 from 0.6965 to 0.3353, while dropping Block 0 increases S1 R2 to 0.8173. OLS beta_tmax varies between -0.83 and -1.09 across omissions."
+}

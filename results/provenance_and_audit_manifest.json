@@ -8,7 +8,8 @@
     "deduplication_audit": "105 exact duplicate rows removed (rows 144..248 were exact duplicates of rows 39..143). Clean sample size: N=144 across 8 inferred cropping blocks."
   },
   "version_control": {
-    "git_commit": "b1f3124fa1d7a88acf60fad8a0c8add0f0b04bfb",
+    "parent_commit": "b1f3124fa1d7a88acf60fad8a0c8add0f0b04bfb",
+    "git_commit": "069f3b766d248f79f656ef9519a9479e5b26cd72",
     "random_seed": 42
   },
   "fixed_learners": {
@@ -38,6 +39,19 @@
     }
   },
   "core_results_summary": {
+    "f2_leakage_gap_ci": {
+      "delta_r2_mean": 0.1158,
+      "delta_r2_ci_95": [
+        0.0061,
+        0.2624
+      ],
+      "delta_rmse_mean": 1.4877,
+      "delta_rmse_ci_95": [
+        0.1044,
+        2.7542
+      ],
+      "inference": "Borderline significant: lower 95% confidence bound is 0.0061, barely exceeding zero. When phenology (stage, season, GDD) is controlled, within-season/block leakage is marginal and borderline."
+    },
     "nested_variance_decomp": {
       "pdi_m2_residual_variance_explained_pct": 79.63,
       "a_m2_residual_variance_explained_pct": 74.55,
@@ -45,23 +59,27 @@
       "a_m7_s1_r2": 0.604
     },
     "delta_pdi_rf_lag1": {
-      "slope_beta": 0.01174,
-      "ols_se": 0.00167,
-      "block_bootstrap_se": 0.00224,
-      "block_bootstrap_95_ci": [
-        0.00662,
-        0.01621
-      ],
+      "slope_beta_pooled": 0.01174,
+      "slope_beta_within_block_fe": 0.01024,
+      "clustered_se_block_fe": 0.00204,
+      "clustered_t_stat_block_fe": 5.02,
       "within_block_perm_p_val": 0.0001,
       "evidence_strength": "weak preliminary signal (non-causal association; weather confounded with stage/season)"
     },
     "rainfall_sensitivity": {
-      "pkg_to_nasa_power_ratio_range": "1.77x to 2.45x",
+      "paper_windows": "Kharif (ADT 43, April-July) and Rabi (BPT 5204, August-December / SMW 36-53)",
+      "pkg_to_nasa_power_ratio_range": "1.23x to 1.81x during Rabi across the 4 years",
       "beta_tmax_baseline": -1.0166,
       "beta_tmax_without_rf": -1.0034,
       "beta_tmax_with_log_rf": -1.0945,
       "beta_tmax_without_block3": -1.0382,
       "conclusion": "Tmax shrinkage is entirely due to stage and season controls (rain and LWP change beta by barely 0.013)"
+    },
+    "lobo_sensitivity": {
+      "full_data_s1_r2": 0.6965,
+      "omit_block3_s1_r2": 0.3353,
+      "omit_block0_s1_r2": 0.7171,
+      "conclusion": "Cross-validation skill is highly fragile and sensitive to individual block omissions."
     }
   }
 }

@@ -39,12 +39,15 @@ def main():
     scripts = [
         "scripts/verify_rf_tmax.py",
         "scripts/print_block_boundaries.py",
+        "scripts/run_reproduction_500_seeds.py",
         "scripts/run_compact_f3_benchmark.py",
         "scripts/run_webb_wild_cluster_bootstrap.py",
         "scripts/run_detrended_and_bootstrap_500.py",
         "scripts/run_single_learner_variance_decomp.py",
         "scripts/run_rainfall_sensitivity.py",
         "scripts/run_delta_pdi_tests.py",
+        "scripts/run_delta_pdi_fixed_effects.py",
+        "scripts/run_per_block_and_lobo_sensitivity.py",
         "scripts/stamp_provenance_and_metadata.py"
     ]
     

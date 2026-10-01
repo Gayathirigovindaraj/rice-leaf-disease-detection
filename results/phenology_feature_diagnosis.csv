@@ -1,0 +1,7 @@
+feature_set,n_feats,s1_r2,s1_rmse
+stage alone,1,0.6201,8.5288
+stage + week_in_season,2,0.6356,8.3532
+stage + season_length,2,0.7931,6.2941
+stage + week + season_length,3,0.7927,6.3009
+"F2 Phenology (stage, week, season_len, season_kharif, gdd, cum_gdd)",6,0.7199,7.3233
+"F2 All (weather + phenology, 9 feats)",9,0.7187,7.339

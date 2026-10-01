@@ -1,0 +1,10 @@
+omitted_block,omitted_year_season,N_samples,s1_r2,s1_rmse,delta_r2_vs_full,spec4_beta_tmax,spec5_beta_tmax
+None (Full Dataset),All 8 Blocks Included,144,0.6965,7.6241,0.0,-1.0166,-0.9082
+Omit Block 0,2019 Kharif,122,0.7171,7.8028,0.0207,-1.1402,-0.4978
+Omit Block 1,2019 Rabi,127,0.6254,7.8662,-0.0711,-1.0987,-1.0827
+Omit Block 2,2021 Kharif,126,0.7414,7.2646,0.045,-0.853,-0.7106
+Omit Block 3,2021 Rabi,127,0.3353,10.76,-0.3611,-1.0382,-0.9173
+Omit Block 4,2022 Kharif,126,0.7001,7.9234,0.0037,-0.8832,-0.8573
+Omit Block 5,2022 Rabi,127,0.7138,7.05,0.0173,-1.2007,-1.0784
+Omit Block 6,2023 Kharif,126,0.7037,7.6219,0.0072,-1.0915,-0.8719
+Omit Block 7,2023 Rabi,127,0.6,8.571,-0.0965,-0.6145,-0.5937

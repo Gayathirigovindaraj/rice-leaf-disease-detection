@@ -1,0 +1,23 @@
+model_type,spec,max_depth,lr,n_est,mcw,s1_r2,s1_rmse
+Ridge (alpha=1.0),M1: Stage Only,N/A,N/A,N/A,N/A,0.2986,11.589
+Ridge (alpha=1.0),M2: Stage + Season,N/A,N/A,N/A,N/A,0.6662,7.9947
+OLS Linear,M1: Stage Only,N/A,N/A,N/A,N/A,0.2978,11.5963
+OLS Linear,M2: Stage + Season,N/A,N/A,N/A,N/A,0.6641,8.0201
+XGBRegressor,M1: Stage Only,1,0.05,100,3,0.3223,11.3918
+XGBRegressor,M2: Stage + Season,1,0.05,100,3,0.651,8.1752
+XGBRegressor,M1: Stage Only,2,0.05,100,3,0.4854,9.9272
+XGBRegressor,M2: Stage + Season,2,0.05,100,3,0.7955,6.2574
+XGBRegressor,M1: Stage Only,3,0.05,100,3,0.6201,8.5288
+XGBRegressor,M2: Stage + Season,3,0.05,100,3,0.7963,6.2457
+XGBRegressor,M1: Stage Only,3,0.1,100,3,0.7036,7.534
+XGBRegressor,M2: Stage + Season,3,0.1,100,3,0.7942,6.2783
+XGBRegressor,M1: Stage Only,3,0.05,50,3,0.5049,9.7372
+XGBRegressor,M2: Stage + Season,3,0.05,50,3,0.7919,6.313
+XGBRegressor,M1: Stage Only,3,0.05,200,3,0.7016,7.5595
+XGBRegressor,M2: Stage + Season,3,0.05,200,3,0.7944,6.2743
+XGBRegressor,M1: Stage Only,4,0.05,100,1,0.68,7.828
+XGBRegressor,M2: Stage + Season,4,0.05,100,1,0.7954,6.2595
+XGBRegressor,M1: Stage Only,4,0.1,100,1,0.7128,7.4159
+XGBRegressor,M2: Stage + Season,4,0.1,100,1,0.7935,6.2888
+XGBRegressor,M1: Stage Only,6,0.1,100,1,0.7084,7.4726
+XGBRegressor,M2: Stage + Season,6,0.1,100,1,0.7922,6.3088
