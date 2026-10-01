@@ -1,0 +1,9 @@
+feature_set,n_features,target,model,rmse,mae,r2,nse,kge
+F3_compact,17,PDI,ridge,8.8133,6.9956,0.5944,0.5944,0.799
+F3_compact,17,PDI,rf,7.5951,5.6577,0.6988,0.6988,0.7848
+F3_compact,17,PDI,xgb,8.7243,6.4113,0.6025,0.6025,0.7421
+F3_compact,17,PDI,xgb_monotone,8.6624,6.3941,0.6081,0.6081,0.7438
+F3_compact,17,A,ridge,7.2564,5.5315,0.6836,0.6836,0.8431
+F3_compact,17,A,rf,8.1586,6.5926,0.6,0.6,0.7082
+F3_compact,17,A,xgb,7.3946,5.6404,0.6714,0.6714,0.7652
+F3_compact,17,A,xgb_monotone,7.3946,5.6404,0.6714,0.6714,0.7652

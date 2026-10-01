@@ -1,0 +1,150 @@
+{
+  "PDI": {
+    "learner": {
+      "learner": "XGBRegressor",
+      "max_depth": 3,
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "min_child_weight": 3,
+      "random_state": 42,
+      "verbosity": 0,
+      "n_jobs": 1
+    },
+    "data_sha256": "3284b03123839c8440f1f9923769f0fa78a418be082b4af25222289da610e2fa",
+    "total_variance": 191.49249856770834,
+    "m2_residual_variance": 38.99871711400208,
+    "m2_variance_explained_pct": 79.63433690316968,
+    "table": [
+      {
+        "model": "M0: Intercept Null",
+        "n_predictors": 0,
+        "s1_r2": -0.1158,
+        "s1_rmse": 14.6173,
+        "delta_r2": -0.1158
+      },
+      {
+        "model": "M1: Stage Only",
+        "n_predictors": 1,
+        "s1_r2": 0.6201,
+        "s1_rmse": 8.5288,
+        "delta_r2": 0.7359
+      },
+      {
+        "model": "M2: Stage + Season",
+        "n_predictors": 2,
+        "s1_r2": 0.7963,
+        "s1_rmse": 6.2457,
+        "delta_r2": 0.1761
+      },
+      {
+        "model": "M3: Stage + Season + Base Weather (F1)",
+        "n_predictors": 5,
+        "s1_r2": 0.7002,
+        "s1_rmse": 7.5771,
+        "delta_r2": -0.0961
+      },
+      {
+        "model": "M4: Stage + Season + Weather + GDD (F2)",
+        "n_predictors": 7,
+        "s1_r2": 0.7156,
+        "s1_rmse": 7.3792,
+        "delta_r2": 0.0155
+      },
+      {
+        "model": "M5: Stage + Season + Extended Weather + LWP (F3 Core)",
+        "n_predictors": 8,
+        "s1_r2": 0.6965,
+        "s1_rmse": 7.6241,
+        "delta_r2": -0.0192
+      },
+      {
+        "model": "M6: Full F3 Compact (17 feats)",
+        "n_predictors": 17,
+        "s1_r2": 0.6025,
+        "s1_rmse": 8.7243,
+        "delta_r2": -0.0939
+      },
+      {
+        "model": "M7: Full F3 (46 feats)",
+        "n_predictors": 46,
+        "s1_r2": 0.7003,
+        "s1_rmse": 7.5751,
+        "delta_r2": 0.0978
+      }
+    ]
+  },
+  "A": {
+    "learner": {
+      "learner": "XGBRegressor",
+      "max_depth": 3,
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "min_child_weight": 3,
+      "random_state": 42,
+      "verbosity": 0,
+      "n_jobs": 1
+    },
+    "data_sha256": "3284b03123839c8440f1f9923769f0fa78a418be082b4af25222289da610e2fa",
+    "total_variance": 166.41777482638886,
+    "m2_residual_variance": 42.346098559499765,
+    "m2_variance_explained_pct": 74.5543415637685,
+    "table": [
+      {
+        "model": "M0: Intercept Null",
+        "n_predictors": 0,
+        "s1_r2": -0.1823,
+        "s1_rmse": 14.0271,
+        "delta_r2": -0.1823
+      },
+      {
+        "model": "M1: Stage Only",
+        "n_predictors": 1,
+        "s1_r2": 0.4441,
+        "s1_rmse": 9.618,
+        "delta_r2": 0.6265
+      },
+      {
+        "model": "M2: Stage + Season",
+        "n_predictors": 2,
+        "s1_r2": 0.7455,
+        "s1_rmse": 6.5074,
+        "delta_r2": 0.3014
+      },
+      {
+        "model": "M3: Stage + Season + Base Weather (F1)",
+        "n_predictors": 5,
+        "s1_r2": 0.6688,
+        "s1_rmse": 7.4245,
+        "delta_r2": -0.0768
+      },
+      {
+        "model": "M4: Stage + Season + Weather + GDD (F2)",
+        "n_predictors": 7,
+        "s1_r2": 0.6975,
+        "s1_rmse": 7.0954,
+        "delta_r2": 0.0287
+      },
+      {
+        "model": "M5: Stage + Season + Extended Weather + LWP (F3 Core)",
+        "n_predictors": 8,
+        "s1_r2": 0.69,
+        "s1_rmse": 7.1824,
+        "delta_r2": -0.0075
+      },
+      {
+        "model": "M6: Full F3 Compact (17 feats)",
+        "n_predictors": 17,
+        "s1_r2": 0.6714,
+        "s1_rmse": 7.3946,
+        "delta_r2": -0.0186
+      },
+      {
+        "model": "M7: Full F3 (46 feats)",
+        "n_predictors": 46,
+        "s1_r2": 0.604,
+        "s1_rmse": 8.1178,
+        "delta_r2": -0.0674
+      }
+    ]
+  }
+}

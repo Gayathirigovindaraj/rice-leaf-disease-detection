@@ -1,0 +1,9 @@
+model,n_predictors,s1_r2,s1_rmse,delta_r2
+M0: Intercept Null,0,-0.1158,14.6173,-0.1158
+M1: Stage Only,1,0.6201,8.5288,0.7359
+M2: Stage + Season,2,0.7963,6.2457,0.1761
+M3: Stage + Season + Base Weather (F1),5,0.7002,7.5771,-0.0961
+M4: Stage + Season + Weather + GDD (F2),7,0.7156,7.3792,0.0155
+M5: Stage + Season + Extended Weather + LWP (F3 Core),8,0.6965,7.6241,-0.0192
+M6: Full F3 Compact (17 feats),17,0.6025,8.7243,-0.0939
+M7: Full F3 (46 feats),46,0.7003,7.5751,0.0978

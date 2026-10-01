@@ -1,0 +1,6 @@
+model_specification,n_predictors,s1_r2,s1_rmse,pearson_r
+Spec 1: Lagged Weather Baseline,3,0.0142,1.8627,0.182
+Spec 2: Lagged Weather Extended (Rain + Proxies),6,0.1618,1.7176,0.413
+Spec 3: Lagged Weather + Crop Stage,7,0.1397,1.7401,0.397
+Spec 4: Lagged Weather + Stage + Previous PDI (Autoregressive Inoculum),7,0.1199,1.76,0.381
+Spec 5: Lagged + Contemporaneous Weather + Stage + Previous PDI,12,0.1193,1.7606,0.435

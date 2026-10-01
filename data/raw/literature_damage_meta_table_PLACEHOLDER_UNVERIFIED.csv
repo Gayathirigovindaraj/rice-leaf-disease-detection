@@ -1,0 +1,24 @@
+# ==============================================================================
+# PLACEHOLDER_UNVERIFIED: DO NOT USE FOR CITATION OR EMPIRICAL CLAIMS
+# ==============================================================================
+# The numerical values below were reconstructed from memory of general literature
+# ranges and have NOT been verified against specific DOIs, tables, or page numbers.
+# Per Rule 3 of the project plan, these records are PLACEHOLDERS ONLY and must be
+# replaced with user-verified literature records before any empirical claim is made.
+# ==============================================================================
+study_id,location,variety,severity_metric,severity_val,yield_loss_pct,citation_unverified
+Savary_2000,Tropical Asia,IR64,PDI,15.0,6.5,"UNVERIFIED PLACEHOLDER: Savary et al. (2000) Field Crops Res"
+Savary_2000,Tropical Asia,IR64,PDI,30.0,14.2,"UNVERIFIED PLACEHOLDER: Savary et al. (2000) Field Crops Res"
+Savary_2000,Tropical Asia,IR64,PDI,45.0,22.8,"UNVERIFIED PLACEHOLDER: Savary et al. (2000) Field Crops Res"
+Sunder_2014,Kaul_Haryana,PR114,PDI,25.4,12.5,"UNVERIFIED PLACEHOLDER: Sunder et al. (2014) Indian Phytopath"
+Sunder_2014,Kaul_Haryana,PR114,PDI,42.0,21.8,"UNVERIFIED PLACEHOLDER: Sunder et al. (2014) Indian Phytopath"
+Sunder_2014,Kaul_Haryana,HKR126,PDI,35.0,18.2,"UNVERIFIED PLACEHOLDER: Sunder et al. (2014) Indian Phytopath"
+Sunder_2014,Kaul_Haryana,HKR126,PDI,58.0,31.4,"UNVERIFIED PLACEHOLDER: Sunder et al. (2014) Indian Phytopath"
+AICRIP_2018,Aduthurai_TN,ADT36,PDI,20.0,9.0,"UNVERIFIED PLACEHOLDER: AICRIP Screening Trials"
+AICRIP_2018,Aduthurai_TN,ADT36,PDI,40.0,19.5,"UNVERIFIED PLACEHOLDER: AICRIP Screening Trials"
+AICRIP_2018,Aduthurai_TN,CO43,PDI,18.0,7.8,"UNVERIFIED PLACEHOLDER: AICRIP Screening Trials"
+AICRIP_2018,Aduthurai_TN,CO43,PDI,36.0,16.2,"UNVERIFIED PLACEHOLDER: AICRIP Screening Trials"
+Padmanabhan_1973,Bengal,Benibhog_Susceptible,PDI,75.0,52.0,"UNVERIFIED PLACEHOLDER: Padmanabhan (1973)"
+Savary_2000,Tropical Asia,IR64,AUDPC,250.0,8.2,"UNVERIFIED PLACEHOLDER: Savary et al. (2000) Field Crops Res"
+Savary_2000,Tropical Asia,IR64,AUDPC,500.0,18.5,"UNVERIFIED PLACEHOLDER: Savary et al. (2000) Field Crops Res"
+Savary_2000,Tropical Asia,IR64,AUDPC,750.0,29.0,"UNVERIFIED PLACEHOLDER: Savary et al. (2000) Field Crops Res"

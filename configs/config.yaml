@@ -1,0 +1,69 @@
+project:
+  name: "rbsd-xai"
+  description: "Rice Brown Spot Disease Explainable Forecasting and Yield-Loss Pipeline"
+  random_seed: 42
+
+site:
+  name: "Annamalai University, Cuddalore, Tamil Nadu"
+  latitude: 11.39
+  longitude: 79.72
+  elevation_m: 6.0
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  results_dir: "results"
+  raw_rbsd_csv: "data/raw/rbsd.csv"
+  raw_rbsd_rda: "data/raw/rbsd_data.rda"
+  nasa_power_daily: "data/raw/nasa_power_site_daily.csv"
+  config_path: "configs/config.yaml"
+
+data:
+  columns:
+    predictors_paper: ["tmax", "tmin", "RH"]
+    predictors_extended: ["tmax", "tmin", "RH", "RF", "PET", "WS"]
+    targets: ["A", "PDI"]
+  feature_sets:
+    F1: ["tmax", "tmin", "RH"]
+    F2: ["tmax", "tmin", "RH", "week_after_transplant", "season_length", "stage", "season_kharif", "gdd", "cum_gdd"]
+    F3_compact: ["tmax", "tmin", "RH", "stage", "season_kharif", "cum_gdd", "RF", "LWP", "dewpoint_depression", "RF_lag1", "RF_lag2", "LWP_lag1", "LWP_lag2", "tmax_lag1", "tmax_lag2", "RH_lag1", "RH_lag2"]
+    F3_full_count: 46
+  clean_unique_rows: 144
+
+  raw_package_rows: 249
+  num_blocks: 8
+  block_definitions:
+    - { block: 0, year: 2019, season: "Kharif", start_idx: 0, end_idx: 21, weeks: 22 }
+    - { block: 1, year: 2019, season: "Rabi", start_idx: 22, end_idx: 38, weeks: 17 }
+    - { block: 2, year: 2021, season: "Kharif", start_idx: 39, end_idx: 56, weeks: 18 }
+    - { block: 3, year: 2021, season: "Rabi", start_idx: 57, end_idx: 73, weeks: 17 }
+    - { block: 4, year: 2022, season: "Kharif", start_idx: 74, end_idx: 91, weeks: 18 }
+    - { block: 5, year: 2022, season: "Rabi", start_idx: 92, end_idx: 108, weeks: 17 }
+    - { block: 6, year: 2023, season: "Kharif", start_idx: 109, end_idx: 126, weeks: 18 }
+    - { block: 7, year: 2023, season: "Rabi", start_idx: 127, end_idx: 143, weeks: 17 }
+
+validation:
+  s0_kfold_splits: 5
+  s0_test_size: 0.20
+  s0_shuffle: true
+  s0_seed: 42
+
+models:
+  rf:
+    min_samples_leaf: 3
+    random_state: 42
+  xgb:
+    random_state: 42
+    tuning_grid:
+      max_depth: [2, 3, 4]
+      learning_rate: [0.03, 0.05, 0.1]
+      n_estimators: [50, 100, 150]
+      min_child_weight: [1, 3, 5]
+
+uncertainty:
+  quantiles: [0.05, 0.50, 0.95]
+  target_coverage: 0.90
+  bootstrap_reps: 500
+
+yield_loss:
+  monte_carlo_draws: 1000

@@ -1,0 +1,5 @@
+weather_specification,n_weather_features,residual_r2_s1,residual_rmse_s1,pearson_r
+"Weather Baseline (tmax, tmin, RH)",3,-0.1152,8.4426,0.02
+"Weather Extended (tmax, tmin, RH, RF, PET, WS)",6,-1.095,11.5713,0.246
+"Weather + Moisture Proxies (tmax, tmin, RH, RF, LWP, dewpoint_depression)",6,-0.2058,8.7788,0.064
+Weather + Moisture + Lags (Compact Weather),14,-0.4312,9.564,0.145

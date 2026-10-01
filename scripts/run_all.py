@@ -1,0 +1,59 @@
+"""
+Master Runner Script for RBSD Pipeline Analyses
+Sequentially regenerates and confirms every experimental and audit result:
+  1. verify_rf_tmax.py: Seasonal rainfall & Tmax verification (rbsd.csv vs NASA POWER)
+  2. run_reproduction_500_seeds.py: 500-seed reproduction of Selvaraj et al. (2026)
+  3. run_webb_wild_cluster_bootstrap.py: Webb 6-point wild cluster bootstrap on nested specs
+  4. run_compact_f3_benchmark.py: Compact 17-feature F3 benchmark under S1 CV
+  5. run_detrended_and_bootstrap_500.py: Within-block detrended skill & 500-rep bootstrap
+  6. run_variance_decomp_and_residual_model.py: Nested variance decomposition & residuals
+  7. run_three_tier_leakage.py: Three-tier leakage table for all models on F1 with CIs
+"""
+
+import sys
+import subprocess
+import time
+
+def run_script(script_path):
+    print("\n" + "=" * 80)
+    print(f"RUNNING: {script_path}")
+    print("=" * 80)
+    t0 = time.time()
+    res = subprocess.run([sys.executable, script_path], capture_output=True, text=True)
+    dt = time.time() - t0
+    
+    if res.stdout:
+        print(res.stdout)
+    if res.returncode != 0:
+        print(f"ERROR running {script_path} (exit code {res.returncode}):")
+        if res.stderr:
+            print(res.stderr)
+        raise RuntimeError(f"Script failed: {script_path}")
+    print(f"SUCCESS: {script_path} completed in {dt:.1f}s")
+
+def main():
+    print("=" * 80)
+    print("STARTING COMPLETE MASTER EXECUTION (run_all.py)")
+    print("=" * 80)
+    
+    scripts = [
+        "scripts/verify_rf_tmax.py",
+        "scripts/run_compact_f3_benchmark.py",
+        "scripts/run_webb_wild_cluster_bootstrap.py",
+        "scripts/run_detrended_and_bootstrap_500.py",
+        "scripts/run_variance_decomp_and_residual_model.py",
+        "scripts/run_three_tier_leakage.py",
+        "scripts/run_reproduction_500_seeds.py"
+    ]
+    
+    start_all = time.time()
+    for s in scripts:
+        run_script(s)
+        
+    total_time = time.time() - start_all
+    print("\n" + "=" * 80)
+    print(f"ALL PIPELINE SCRIPTS COMPLETED SUCCESSFULLY IN {total_time:.1f}s!")
+    print("=" * 80)
+
+if __name__ == "__main__":
+    main()

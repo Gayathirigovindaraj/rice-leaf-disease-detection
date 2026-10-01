@@ -1,0 +1,23 @@
+--- a/src/features.py
++++ b/src/features.py
+@@ -306,6 +306,20 @@
+     }
+ 
+ 
++def load_feature_set(feature_set: str = "F2", processed_dir: str = "data/processed") -> Tuple[pd.DataFrame, List[str]]:
++    """
++    Load precomputed feature set (F1, F2, or F3) and return (DataFrame, predictor_columns).
++    Excludes non-feature metadata columns (block, year, season, week_in_season, A, PDI).
++    """
++    f_path = Path(processed_dir) / f"features_{feature_set}.csv"
++    if not f_path.exists():
++        raise FileNotFoundError(f"Feature set file {f_path} not found. Run save_feature_sets() first.")
++    df = pd.read_csv(f_path)
++    meta_cols = ["block", "year", "season", "week_in_season", "A", "PDI"]
++    feat_cols = [c for c in df.columns if c not in meta_cols]
++    return df, feat_cols
++
++
+ if __name__ == "__main__":
+     save_feature_sets()
+ 

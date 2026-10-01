@@ -1,0 +1,5 @@
+method,feature_set,target,picp_90,mean_interval_width,rmse_point,r2_point
+Quantile XGBoost (5-95%),F2 (+ Phenology),PDI,0.8264,28.8377,7.9692,0.6684
+Quantile XGBoost (5-95%),F3 (+ Moisture & Lags),PDI,0.8472,28.6658,8.0363,0.6627
+Conformal Out-of-Block (90%),F2 (+ Phenology),PDI,0.9097,28.28,7.226,0.7273
+Conformal Out-of-Block (90%),F3 (+ Moisture & Lags),PDI,0.9097,26.7603,7.5473,0.7025

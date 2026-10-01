@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "description": "RBSD Feature Sets F1, F2, F3",
+    "n_samples": 144,
+    "num_blocks": 8,
+    "leakage_rules": [
+      "Lags computed strictly within individual season blocks",
+      "Boundary lags backward-filled within block only",
+      "No previous PDI used as predictor in primary features",
+      "Scalers/imputers to be fit inside CV folds only"
+    ]
+  },
+  "target_variables": {
+    "A": "Airborne spore contribution of B. oryzae (%)",
+    "PDI": "Percent Disease Index (cumulative severity, %)"
+  },
+  "feature_sets": {
+    "F1": {
+      "name": "Paper Baseline",
+      "count": 3,
+      "features": [
+        "tmax",
+        "tmin",
+        "RH"
+      ],
+      "description": "Meteorological features published in Selvaraj et al. (2026)"
+    },
+    "F2": {
+      "name": "Phenology Enhanced",
+      "count": 9,
+      "features": [
+        "tmax",
+        "tmin",
+        "RH",
+        "week_after_transplant",
+        "season_length",
+        "stage",
+        "season_kharif",
+        "gdd",
+        "cum_gdd"
+      ],
+      "description": "F1 plus crop age, stage (week/season_length), season indicator, and cumulative thermal time (GDD)"
+    },
+    "F3": {
+      "name": "Moisture & Lag Enhanced",
+      "count": 46,
+      "features": [
+        "tmax",
+        "tmin",
+        "RH",
+        "week_after_transplant",
+        "season_length",
+        "stage",
+        "season_kharif",
+        "gdd",
+        "cum_gdd",
+        "RF",
+        "rainy_days",
+        "WS",
+        "PET",
+        "dewpoint_temp",
+        "dewpoint_depression",
+        "LWP",
+        "tmax_lag1",
+        "tmax_lag2",
+        "tmax_lag3",
+        "tmax_roll2",
+        "tmax_roll3",
+        "tmin_lag1",
+        "tmin_lag2",
+        "tmin_lag3",
+        "tmin_roll2",
+        "tmin_roll3",
+        "RH_lag1",
+        "RH_lag2",
+        "RH_lag3",
+        "RH_roll2",
+        "RH_roll3",
+        "RF_lag1",
+        "RF_lag2",
+        "RF_lag3",
+        "RF_roll2",
+        "RF_roll3",
+        "dewpoint_depression_lag1",
+        "dewpoint_depression_lag2",
+        "dewpoint_depression_lag3",
+        "dewpoint_depression_roll2",
+        "dewpoint_depression_roll3",
+        "LWP_lag1",
+        "LWP_lag2",
+        "LWP_lag3",
+        "LWP_roll2",
+        "LWP_roll3"
+      ],
+      "description": "F2 plus rainfall, estimated rainy days, wind speed, PET, dewpoint depression, leaf wetness proxy (LWP), and 1-3 week within-block lags and rolling means"
+    }
+  }
+}

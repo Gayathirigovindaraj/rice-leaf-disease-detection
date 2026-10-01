@@ -1,0 +1,43 @@
+{
+  "detrended_pdi": [
+    {
+      "features": "F1 Weather (tmax, tmin, RH)",
+      "n_features": 3,
+      "r2": -0.027334875699858596,
+      "rmse": 2.3566681845489335,
+      "pearson_r": -0.09989498708699138
+    },
+    {
+      "features": "F3 Weather (tmax, tmin, RH, RF, LWP, Tdew_dep)",
+      "n_features": 6,
+      "r2": -0.05297279608695282,
+      "rmse": 2.3858931953352793,
+      "pearson_r": -0.06755800900104875
+    }
+  ],
+  "bootstrap_500": {
+    "bootstrap_reps": 500,
+    "model": "XGBoost",
+    "feature_set": "F2 (+ Phenology, 9 features)",
+    "s0_rmse_mean": 5.6937082061712285,
+    "s0_rmse_ci_95": [
+      3.984311236344736,
+      7.775282571360326
+    ],
+    "s1_rmse_mean": 7.181436371433094,
+    "s1_rmse_ci_95": [
+      4.563335388507297,
+      10.372710679330432
+    ],
+    "leakage_gap_delta_r2_mean": 0.11581796533674078,
+    "leakage_gap_delta_r2_ci_95": [
+      0.0060652635337864885,
+      0.2624036594460771
+    ],
+    "leakage_gap_delta_rmse_mean": 1.4877281652618652,
+    "leakage_gap_delta_rmse_ci_95": [
+      0.10438113101547977,
+      2.7541906085998944
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+target,leakage_source,r2_s0,r2_s1,delta_r2_leakage,rmse_s0,rmse_s1,delta_rmse_penalty
+A,Temporal/Autocorrelation Leakage (S0 Clean - S1),0.3567,0.2099,0.1468,10.3465,11.467,1.1205
+A,Compound Leakage (S0 Raw with Duplicates - S1),0.6177,0.2099,0.4078,7.4743,11.467,3.9927
+PDI,Temporal/Autocorrelation Leakage (S0 Clean - S1),0.4417,0.412,0.0297,10.3395,10.611,0.2715
+PDI,Compound Leakage (S0 Raw with Duplicates - S1),0.6895,0.412,0.2775,7.7233,10.611,2.8877
