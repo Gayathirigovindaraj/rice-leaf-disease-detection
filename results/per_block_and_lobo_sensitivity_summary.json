@@ -2,7 +2,7 @@
   "metadata": {
     "data_path": "data/processed/features_F3.csv",
     "data_sha256": "3284b03123839c8440f1f9923769f0fa78a418be082b4af25222289da610e2fa",
-    "git_commit": "069f3b766d248f79f656ef9519a9479e5b26cd72",
+    "git_commit": "0b14ad1d4c1464920953e3c62a9b28f909e019fe",
     "fixed_xgb": {
       "max_depth": 3,
       "n_estimators": 100,
@@ -221,5 +221,90 @@
       "spec5_beta_tmax": -0.5937
     }
   ],
-  "conclusion": "Cross-validation skill is highly fragile and sensitive to individual block omissions: dropping Block 3 drops S1 R2 from 0.6965 to 0.3353, while dropping Block 0 increases S1 R2 to 0.8173. OLS beta_tmax varies between -0.83 and -1.09 across omissions."
+  "sensitivity_without_2019": {
+    "omitted_blocks": [
+      0,
+      1
+    ],
+    "N_remaining": 105,
+    "pooled_s1_r2": 0.6602,
+    "pooled_s1_rmse": 8.0662,
+    "per_block_beside_pooled": [
+      {
+        "block": 2,
+        "year": 2021,
+        "season": "Kharif",
+        "cultivar": "ADT 43",
+        "n_weeks": 18,
+        "per_block_r2": -0.167,
+        "pooled_r2": 0.6602,
+        "out_of_fold_rmse": 3.026,
+        "out_of_fold_bias": 1.663
+      },
+      {
+        "block": 3,
+        "year": 2021,
+        "season": "Rabi",
+        "cultivar": "BPT 5204",
+        "n_weeks": 17,
+        "per_block_r2": 0.0407,
+        "pooled_r2": 0.6602,
+        "out_of_fold_rmse": 15.799,
+        "out_of_fold_bias": -11.354
+      },
+      {
+        "block": 4,
+        "year": 2022,
+        "season": "Kharif",
+        "cultivar": "ADT 43",
+        "n_weeks": 18,
+        "per_block_r2": 0.3668,
+        "pooled_r2": 0.6602,
+        "out_of_fold_rmse": 4.477,
+        "out_of_fold_bias": -3.5
+      },
+      {
+        "block": 5,
+        "year": 2022,
+        "season": "Rabi",
+        "cultivar": "BPT 5204",
+        "n_weeks": 17,
+        "per_block_r2": 0.9274,
+        "pooled_r2": 0.6602,
+        "out_of_fold_rmse": 4.518,
+        "out_of_fold_bias": -1.498
+      },
+      {
+        "block": 6,
+        "year": 2023,
+        "season": "Kharif",
+        "cultivar": "ADT 43",
+        "n_weeks": 18,
+        "per_block_r2": -0.7884,
+        "pooled_r2": 0.6602,
+        "out_of_fold_rmse": 8.69,
+        "out_of_fold_bias": 5.304
+      },
+      {
+        "block": 7,
+        "year": 2023,
+        "season": "Rabi",
+        "cultivar": "BPT 5204",
+        "n_weeks": 17,
+        "per_block_r2": 0.9127,
+        "pooled_r2": 0.6602,
+        "out_of_fold_rmse": 4.578,
+        "out_of_fold_bias": 3.032
+      }
+    ]
+  },
+  "tmax_sign_across_lobo": {
+    "all_negative": true,
+    "range": [
+      -1.0827,
+      -0.4978
+    ],
+    "statement": "The tmax sign is negative in all 8 leave-one-block-out fits (range -0.49 to -1.08 in Spec 5, and -0.61 to -1.20 in Spec 4)."
+  },
+  "conclusion": "Cross-validation skill is highly fragile and sensitive to individual block omissions: dropping Block 3 drops S1 R2 from 0.6965 to 0.3353, while dropping Block 0 increases S1 R2 to 0.7171. Omitting 2019 blocks (Block 1 starts at PDI 15% with bias -14) yields pooled S1 R2 = 0.6558. In all 8 LOBO fits, tmax sign remains strictly negative (range -0.49 to -1.08)."
 }

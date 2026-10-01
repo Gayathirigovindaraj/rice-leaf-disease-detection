@@ -1,0 +1,91 @@
+{
+  "clustering_diagnosis": {
+    "se_ols_unclustered": 0.001672,
+    "se_ols_clustered": 0.001662,
+    "bootstrap_se": 0.00224,
+    "explanation": "In pooled bivariate model, residual intra-cluster correlation is near zero so sandwich meat matrix matches unclustered OLS. Cluster bootstrap inflates SE because whole blocks are resampled."
+  },
+  "within_block_slope": {
+    "beta": 0.01024,
+    "clustered_se": 0.00204,
+    "t_stat": 5.02,
+    "webb_wild_cluster_boot_p": 0.049
+  },
+  "lobo_slopes": [
+    {
+      "omitted_block": 0,
+      "N_transitions": 115,
+      "beta_within": 0.0102,
+      "clustered_se": 0.00207,
+      "t_stat": 4.919
+    },
+    {
+      "omitted_block": 1,
+      "N_transitions": 120,
+      "beta_within": 0.01195,
+      "clustered_se": 0.00043,
+      "t_stat": 27.712
+    },
+    {
+      "omitted_block": 2,
+      "N_transitions": 119,
+      "beta_within": 0.01031,
+      "clustered_se": 0.00205,
+      "t_stat": 5.019
+    },
+    {
+      "omitted_block": 3,
+      "N_transitions": 120,
+      "beta_within": 0.00766,
+      "clustered_se": 0.00285,
+      "t_stat": 2.693
+    },
+    {
+      "omitted_block": 4,
+      "N_transitions": 119,
+      "beta_within": 0.01026,
+      "clustered_se": 0.00206,
+      "t_stat": 4.976
+    },
+    {
+      "omitted_block": 5,
+      "N_transitions": 120,
+      "beta_within": 0.00988,
+      "clustered_se": 0.00254,
+      "t_stat": 3.886
+    },
+    {
+      "omitted_block": 6,
+      "N_transitions": 119,
+      "beta_within": 0.01032,
+      "clustered_se": 0.00206,
+      "t_stat": 5.011
+    },
+    {
+      "omitted_block": 7,
+      "N_transitions": 120,
+      "beta_within": 0.01019,
+      "clustered_se": 0.00226,
+      "t_stat": 4.512
+    }
+  ],
+  "without_extreme_rf_over_300": {
+    "n_dropped": 4,
+    "beta": 0.01368,
+    "clustered_se": 0.00257,
+    "t_stat": 5.327,
+    "p_val": 0.0
+  },
+  "with_log_rf": {
+    "beta": 0.3235,
+    "clustered_se": 0.118,
+    "t_stat": 2.741,
+    "p_val": 0.00613
+  },
+  "with_nonlinear_stage": {
+    "beta_rf": 0.00985,
+    "clustered_se": 0.00163,
+    "t_stat": 6.06,
+    "p_val": 0.0
+  }
+}

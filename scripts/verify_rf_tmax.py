@@ -134,11 +134,11 @@ def verify_rf_and_tmax():
         })
     df_nasa_comp = pd.DataFrame(nasa_records)
     print(df_nasa_comp.to_string(index=False))
-    print("\nKey Takeaway from NASA POWER Cross-Check:")
-    print("  NASA POWER (0.5 degree reanalysis grid) independently confirms massive precipitation during NEM (Oct-Dec),")
-    print("  especially peaking in 2021 (1125.4 mm in Oct-Dec alone, with 207.4 mm in 7 days around Dec 1, 2021).")
-    print("  The package's on-station rain gauge records higher localized totals (up to 1,952 mm in 2021 and 614 mm peak week),")
-    print("  which is typical for localized coastal convective rain bands compared to gridded satellite-reanalysis averaging.")
+    print("\nKey Takeaway from NASA POWER SMW Cross-Check:")
+    print("  Comparing package RF vs NASA POWER over Standard Meteorological Weeks (SMW):")
+    print("  Package RF is 1.2-1.8x higher than NASA POWER in Rabi (1.41x to 1.81x under SMW 36-53, 1.23x to 1.55x calendar),")
+    print("  and 0.45-0.64x in Kharif (0.45x to 0.58x under SMW 14-31, 0.45x to 0.64x calendar).")
+    print("  The physical cause of this seasonal discrepancy is unknown.")
     
     # Save verification tables
     df_block_summary.to_csv("results/seasonal_rf_tmax_verification_table.csv", index=False)

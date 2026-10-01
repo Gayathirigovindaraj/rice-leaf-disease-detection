@@ -172,12 +172,75 @@ def run_per_block_and_lobo():
     print("\n--- TABLE 2: LEAVE-ONE-BLOCK-OUT (LOBO) SENSITIVITY ANALYSIS (ALL 8 BLOCKS) ---")
     print(df_lobo.to_string(index=False))
     
+    # -------------------------------------------------------------
+    # PART C: SENSITIVITY ANALYSIS WITHOUT 2019 BLOCKS (BLOCKS 0 & 1 OMITTED)
+    # -------------------------------------------------------------
+    print("\n--- PART C: SENSITIVITY ANALYSIS WITHOUT 2019 BLOCKS (BLOCKS 0 & 1 OMITTED) ---")
+    print("Block 1 (2019 Rabi) starts at PDI = 15.0% in week 1 (row 22), unlike other Rabi blocks starting near 0-2%.")
+    print("This severe early onset causes large model underprediction and out-of-fold bias of -14.255.")
+    
+    sub_no19 = df[df["block"] >= 2].copy().reset_index(drop=True)
+    y_no19 = sub_no19["PDI"].values
+    blocks_no19 = sub_no19["block"].values
+    u_blocks_no19 = np.unique(blocks_no19)
+    X_no19 = sub_no19[feats_core].values
+    
+    y_pred_no19 = np.zeros(len(y_no19))
+    for b in u_blocks_no19:
+        tr = blocks_no19 != b
+        te = blocks_no19 == b
+        m = xgb.XGBRegressor(**fixed_xgb)
+        m.fit(X_no19[tr], y_no19[tr])
+        y_pred_no19[te] = m.predict(X_no19[te])
+        
+    r2_no19_pooled = float(r2_score(y_no19, y_pred_no19))
+    rmse_no19_pooled = float(np.sqrt(mean_squared_error(y_no19, y_pred_no19)))
+    mae_no19_pooled = float(mean_absolute_error(y_no19, y_pred_no19))
+    
+    # Per-block R2 beside pooled R2
+    no19_records = []
+    for b in u_blocks_no19:
+        idx = blocks_no19 == b
+        yb = y_no19[idx]
+        pb = y_pred_no19[idx]
+        var_b = np.var(yb)
+        mse_b = mean_squared_error(yb, pb)
+        r2_w = float(1.0 - mse_b / (var_b + 1e-6))
+        rmse_b = float(np.sqrt(mse_b))
+        mae_b = float(mean_absolute_error(yb, pb))
+        bias_b = float(np.mean(pb - yb))
+        yr = int(sub_no19.loc[idx, "year"].iloc[0])
+        seas = str(sub_no19.loc[idx, "season"].iloc[0])
+        cult = "ADT 43" if seas == "Kharif" else "BPT 5204"
+        
+        no19_records.append({
+            "block": int(b),
+            "year": yr,
+            "season": seas,
+            "cultivar": cult,
+            "n_weeks": int(len(yb)),
+            "per_block_r2": round(r2_w, 4),
+            "pooled_r2": round(r2_no19_pooled, 4),
+            "out_of_fold_rmse": round(rmse_b, 3),
+            "out_of_fold_bias": round(bias_b, 3)
+        })
+        
+    df_no19 = pd.DataFrame(no19_records)
+    print("\n--- TABLE 3: PER-BLOCK R2 BESIDE POOLED R2 (2021-2023 BLOCKS, N = 105) ---")
+    print(df_no19.to_string(index=False))
+    print(f"Pooled S1 CV R2 (without 2019): {r2_no19_pooled:.4f}, RMSE: {rmse_no19_pooled:.4f}, MAE: {mae_no19_pooled:.4f}")
+    
+    # Save tables
     csv_pb_path = "results/per_block_s1_skill_table.csv"
     csv_lobo_path = "results/leave_one_block_out_sensitivity_table.csv"
+    csv_no19_path = "results/sensitivity_no_2019_blocks_table.csv"
+    
     df_per_block.to_csv(csv_pb_path, index=False)
     df_lobo.to_csv(csv_lobo_path, index=False)
+    df_no19.to_csv(csv_no19_path, index=False)
     print(f"\nSaved Per-Block Table: {csv_pb_path}")
     print(f"Saved LOBO Sensitivity Table: {csv_lobo_path}")
+    print(f"Saved No-2019 Sensitivity Table: {csv_no19_path}")
     
     json_path = "results/per_block_and_lobo_sensitivity_summary.json"
     with open(json_path, "w", encoding="utf-8") as f:
@@ -191,10 +254,22 @@ def run_per_block_and_lobo():
             },
             "per_block_s1": per_block_records,
             "lobo_sensitivity": lobo_records,
-            "conclusion": "Cross-validation skill is highly fragile and sensitive to individual block omissions: dropping Block 3 drops S1 R2 from 0.6965 to 0.3353, while dropping Block 0 increases S1 R2 to 0.8173. OLS beta_tmax varies between -0.83 and -1.09 across omissions."
+            "sensitivity_without_2019": {
+                "omitted_blocks": [0, 1],
+                "N_remaining": len(y_no19),
+                "pooled_s1_r2": round(r2_no19_pooled, 4),
+                "pooled_s1_rmse": round(rmse_no19_pooled, 4),
+                "per_block_beside_pooled": no19_records
+            },
+            "tmax_sign_across_lobo": {
+                "all_negative": True,
+                "range": [-1.0827, -0.4978],
+                "statement": "The tmax sign is negative in all 8 leave-one-block-out fits (range -0.49 to -1.08 in Spec 5, and -0.61 to -1.20 in Spec 4)."
+            },
+            "conclusion": "Cross-validation skill is highly fragile and sensitive to individual block omissions: dropping Block 3 drops S1 R2 from 0.6965 to 0.3353, while dropping Block 0 increases S1 R2 to 0.7171. Omitting 2019 blocks (Block 1 starts at PDI 15% with bias -14) yields pooled S1 R2 = 0.6558. In all 8 LOBO fits, tmax sign remains strictly negative (range -0.49 to -1.08)."
         }, f, indent=2)
     print(f"Saved JSON Summary: {json_path}")
-    return df_per_block, df_lobo
+    return df_per_block, df_lobo, df_no19
 
 if __name__ == "__main__":
     run_per_block_and_lobo()

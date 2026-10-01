@@ -97,13 +97,14 @@ def run_nested_ols_sign_test(df: pd.DataFrame) -> pd.DataFrame:
             y_hat_r = np.full(N, beta_r)
         e_r = y - y_hat_r
         
-        # Wild cluster bootstrap reps (B=999)
-        B = 999
+        # Webb 6-point wild cluster bootstrap reps (B=1999)
+        B = 1999
         np.random.seed(42)
-        rad_mat = np.random.choice([-1.0, 1.0], size=(B, G))
+        webb_weights = np.array([-np.sqrt(1.5), -1.0, -np.sqrt(0.5), np.sqrt(0.5), 1.0, np.sqrt(1.5)])
+        webb_draws = np.random.choice(webb_weights, size=(B, G))
         t_boot = np.zeros(B)
         for b_idx in range(B):
-            w_b = D @ rad_mat[b_idx]
+            w_b = D @ webb_draws[b_idx]
             y_star = y_hat_r + w_b * e_r
             beta_star = H @ y_star
             e_star = y_star - X @ beta_star
@@ -113,7 +114,8 @@ def run_nested_ols_sign_test(df: pd.DataFrame) -> pd.DataFrame:
             se_star = np.sqrt(max(1e-12, V_b[var_idx, var_idx]))
             t_boot[b_idx] = beta_star[var_idx] / se_star
             
-        p_wild = float(np.mean(np.abs(t_boot) >= np.abs(t_stat)))
+        count_exceed = int(np.sum(np.abs(t_boot) >= np.abs(t_stat)))
+        p_webb = float((count_exceed + 1.0) / (B + 1.0))
         
         records.append({
             "specification": spec_name,
@@ -123,7 +125,7 @@ def run_nested_ols_sign_test(df: pd.DataFrame) -> pd.DataFrame:
             "tmax_se": round(se, 4),
             "t_statistic": round(t_stat, 3),
             "p_value_asymp": round(p_val, 4),
-            "p_value_wild_boot": round(p_wild, 4),
+            "p_value_webb_boot": round(p_webb, 4),
             "ci_95_lower": round(ci_low, 4),
             "ci_95_upper": round(ci_high, 4),
             "r_squared": round(r2, 4),

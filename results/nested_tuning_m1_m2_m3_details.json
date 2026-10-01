@@ -1,0 +1,236 @@
+{
+  "original_stage_only": [
+    {
+      "configuration": "XGB (max_depth=3, n_est=50, default lr=0.3, random_state=42)",
+      "features": "['stage']",
+      "s1_r2": 0.7186,
+      "s1_rmse": 7.3411
+    },
+    {
+      "configuration": "XGB (max_depth=3, n_est=50, lr=0.05, random_state=42)",
+      "features": "['stage']",
+      "s1_r2": 0.5049,
+      "s1_rmse": 9.737
+    },
+    {
+      "configuration": "XGB (max_depth=3, n_est=50, lr=0.10, random_state=42)",
+      "features": "['stage']",
+      "s1_r2": 0.6239,
+      "s1_rmse": 8.487
+    }
+  ],
+  "nested_tuning": [
+    {
+      "model": "M1: Stage Only",
+      "features": [
+        "stage"
+      ],
+      "n_features": 1,
+      "outer_s1_r2": 0.7128,
+      "outer_s1_rmse": 7.4159,
+      "per_block_within_r2": [
+        -0.386,
+        -1.348,
+        -4.804,
+        0.898,
+        0.554,
+        0.875,
+        0.047,
+        0.83
+      ],
+      "selected_params_summary": [
+        {
+          "max_depth": 4,
+          "learning_rate": 0.1,
+          "n_estimators": 100,
+          "min_child_weight": 1
+        },
+        {
+          "max_depth": 4,
+          "learning_rate": 0.1,
+          "n_estimators": 100,
+          "min_child_weight": 1
+        },
+        {
+          "max_depth": 4,
+          "learning_rate": 0.1,
+          "n_estimators": 100,
+          "min_child_weight": 1
+        },
+        {
+          "max_depth": 4,
+          "learning_rate": 0.1,
+          "n_estimators": 100,
+          "min_child_weight": 1
+        },
+        {
+          "max_depth": 4,
+          "learning_rate": 0.1,
+          "n_estimators": 100,
+          "min_child_weight": 1
+        },
+        {
+          "max_depth": 4,
+          "learning_rate": 0.1,
+          "n_estimators": 100,
+          "min_child_weight": 1
+        },
+        {
+          "max_depth": 4,
+          "learning_rate": 0.1,
+          "n_estimators": 100,
+          "min_child_weight": 1
+        },
+        {
+          "max_depth": 4,
+          "learning_rate": 0.1,
+          "n_estimators": 100,
+          "min_child_weight": 1
+        }
+      ]
+    },
+    {
+      "model": "M2: Stage + Season",
+      "features": [
+        "stage",
+        "season_kharif"
+      ],
+      "n_features": 2,
+      "outer_s1_r2": 0.7906,
+      "outer_s1_rmse": 6.3318,
+      "per_block_within_r2": [
+        0.53,
+        -1.053,
+        -0.96,
+        0.929,
+        0.679,
+        0.917,
+        0.545,
+        0.778
+      ],
+      "selected_params_summary": [
+        {
+          "max_depth": 2,
+          "learning_rate": 0.1,
+          "n_estimators": 100,
+          "min_child_weight": 1
+        },
+        {
+          "max_depth": 3,
+          "learning_rate": 0.05,
+          "n_estimators": 100,
+          "min_child_weight": 3
+        },
+        {
+          "max_depth": 2,
+          "learning_rate": 0.1,
+          "n_estimators": 50,
+          "min_child_weight": 3
+        },
+        {
+          "max_depth": 4,
+          "learning_rate": 0.05,
+          "n_estimators": 50,
+          "min_child_weight": 3
+        },
+        {
+          "max_depth": 4,
+          "learning_rate": 0.05,
+          "n_estimators": 100,
+          "min_child_weight": 3
+        },
+        {
+          "max_depth": 2,
+          "learning_rate": 0.05,
+          "n_estimators": 100,
+          "min_child_weight": 3
+        },
+        {
+          "max_depth": 3,
+          "learning_rate": 0.05,
+          "n_estimators": 100,
+          "min_child_weight": 3
+        },
+        {
+          "max_depth": 2,
+          "learning_rate": 0.05,
+          "n_estimators": 100,
+          "min_child_weight": 3
+        }
+      ]
+    },
+    {
+      "model": "M3: Stage + Season + Base Weather",
+      "features": [
+        "stage",
+        "season_kharif",
+        "tmax",
+        "tmin",
+        "RH"
+      ],
+      "n_features": 5,
+      "outer_s1_r2": 0.6896,
+      "outer_s1_rmse": 7.7094,
+      "per_block_within_r2": [
+        0.183,
+        -1.691,
+        -1.371,
+        0.846,
+        -0.017,
+        0.874,
+        -0.663,
+        0.858
+      ],
+      "selected_params_summary": [
+        {
+          "max_depth": 2,
+          "learning_rate": 0.1,
+          "n_estimators": 100,
+          "min_child_weight": 3
+        },
+        {
+          "max_depth": 2,
+          "learning_rate": 0.05,
+          "n_estimators": 100,
+          "min_child_weight": 1
+        },
+        {
+          "max_depth": 3,
+          "learning_rate": 0.05,
+          "n_estimators": 100,
+          "min_child_weight": 1
+        },
+        {
+          "max_depth": 2,
+          "learning_rate": 0.1,
+          "n_estimators": 50,
+          "min_child_weight": 3
+        },
+        {
+          "max_depth": 3,
+          "learning_rate": 0.1,
+          "n_estimators": 100,
+          "min_child_weight": 3
+        },
+        {
+          "max_depth": 3,
+          "learning_rate": 0.1,
+          "n_estimators": 100,
+          "min_child_weight": 3
+        },
+        {
+          "max_depth": 3,
+          "learning_rate": 0.05,
+          "n_estimators": 100,
+          "min_child_weight": 3
+        },
+        {
+          "max_depth": 2,
+          "learning_rate": 0.1,
+          "n_estimators": 50,
+          "min_child_weight": 3
+        }
+      ]
+    }
+  ]
+}

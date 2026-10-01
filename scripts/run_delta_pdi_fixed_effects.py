@@ -157,6 +157,17 @@ def run_delta_pdi_fe():
             "table": records
         }, f, indent=2)
     print(f"Saved JSON: {json_path}")
+    
+    # Run extended statistical battery (Webb wild boot, LOBO slopes, outlier drop, log RF, nonlinear stage)
+    try:
+        from scripts.run_delta_pdi_extended_battery import run_extended_battery
+        run_extended_battery()
+    except Exception:
+        import sys
+        sys.path.append("scripts")
+        from run_delta_pdi_extended_battery import run_extended_battery
+        run_extended_battery()
+        
     return df_out
 
 if __name__ == "__main__":

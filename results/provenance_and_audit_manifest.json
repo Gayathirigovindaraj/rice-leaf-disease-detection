@@ -8,8 +8,8 @@
     "deduplication_audit": "105 exact duplicate rows removed (rows 144..248 were exact duplicates of rows 39..143). Clean sample size: N=144 across 8 inferred cropping blocks."
   },
   "version_control": {
-    "parent_commit": "b1f3124fa1d7a88acf60fad8a0c8add0f0b04bfb",
-    "git_commit": "069f3b766d248f79f656ef9519a9479e5b26cd72",
+    "parent_commit": "0b14ad1d4c1464920953e3c62a9b28f909e019fe",
+    "manifest_note": "This manifest records the parent commit hash from which this execution originates; it does not claim to contain its own commit hash.",
     "random_seed": 42
   },
   "fixed_learners": {
@@ -34,8 +34,9 @@
     },
     "mechanistic_ode": {
       "learner": "MechanisticLiteODE",
-      "method": "least_squares",
-      "loss": "soft_l1"
+      "s1_cv_f1_r2": 0.2956,
+      "s1_cv_f3_r2": 0.5486,
+      "note": "Evaluated strictly under S1 CV; excluded from three-tier leakage benchmark because random CV folds are undefined for trajectory models"
     }
   },
   "core_results_summary": {
@@ -63,12 +64,20 @@
       "slope_beta_within_block_fe": 0.01024,
       "clustered_se_block_fe": 0.00204,
       "clustered_t_stat_block_fe": 5.02,
-      "within_block_perm_p_val": 0.0001,
+      "webb_wild_cluster_boot_p_val": 0.049,
+      "lobo_within_slope_range": [
+        0.00766,
+        0.01195
+      ],
+      "without_rf_over_300mm_slope": 0.01368,
+      "log_rf_slope": 0.3235,
+      "nonlinear_stage_rf_slope": 0.00985,
       "evidence_strength": "weak preliminary signal (non-causal association; weather confounded with stage/season)"
     },
     "rainfall_sensitivity": {
       "paper_windows": "Kharif (ADT 43, April-July) and Rabi (BPT 5204, August-December / SMW 36-53)",
-      "pkg_to_nasa_power_ratio_range": "1.23x to 1.81x during Rabi across the 4 years",
+      "pkg_to_nasa_power_ratio_range": "1.2x to 1.8x during Rabi and 0.45x to 0.64x during Kharif",
+      "discrepancy_cause": "The physical cause of this seasonal rainfall discrepancy is unknown.",
       "beta_tmax_baseline": -1.0166,
       "beta_tmax_without_rf": -1.0034,
       "beta_tmax_with_log_rf": -1.0945,
@@ -79,6 +88,8 @@
       "full_data_s1_r2": 0.6965,
       "omit_block3_s1_r2": 0.3353,
       "omit_block0_s1_r2": 0.7171,
+      "omit_2019_blocks_pooled_s1_r2": 0.6602,
+      "tmax_sign_across_all_8_lobo": "Strictly negative in all 8 fits (range -0.49 to -1.08 in Spec 5, and -0.61 to -1.20 in Spec 4)",
       "conclusion": "Cross-validation skill is highly fragile and sensitive to individual block omissions."
     }
   }

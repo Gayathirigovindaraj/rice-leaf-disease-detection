@@ -150,7 +150,8 @@ def run_three_tier_leakage():
     
     feature_cols = ["tmax", "tmin", "RH"]
     targets = ["PDI", "A"]
-    models = ["ridge", "rf", "xgb", "xgb_monotone", "ode"]
+    # Logistic ODE is excluded from three-tier leakage benchmark because random CV folds are undefined for trajectory models
+    models = ["ridge", "rf", "xgb", "xgb_monotone"]
     
     # Dictionary to store out-of-fold predictions for each tier/target/model
     oof_preds = {
