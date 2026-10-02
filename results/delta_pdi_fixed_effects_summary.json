@@ -2,7 +2,7 @@
   "metadata": {
     "data_path": "data/processed/features_F3.csv",
     "data_sha256": "3284b03123839c8440f1f9923769f0fa78a418be082b4af25222289da610e2fa",
-    "git_commit": "0b14ad1d4c1464920953e3c62a9b28f909e019fe",
+    "git_commit": "3d5e04de6f6578821939b7562fe3c0f8147e82a3",
     "N_transitions": 136,
     "n_clusters": 8,
     "cluster_variable": "block"

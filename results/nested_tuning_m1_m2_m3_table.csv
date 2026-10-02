@@ -1,0 +1,5 @@
+model,features,n_features,outer_s1_r2,outer_s1_rmse,outer_s1_mae,per_block_within_r2
+M0: Seasonal Climatology Baseline,['season_trajectory_by_stage'],0,0.7953,6.2604,4.5654,N/A
+M1: Stage Only,['stage'],1,0.7035,7.5346,5.5172,"[-0.608, -1.346, -4.785, 0.907, 0.337, 0.885, 0.046, 0.811]"
+M2: Stage + Season,"['stage', 'season_kharif']",2,0.788,6.3716,4.845,"[0.532, -1.053, -0.989, 0.928, 0.691, 0.917, 0.448, 0.778]"
+M3: Stage + Season + Base Weather,"['stage', 'season_kharif', 'tmax', 'tmin', 'RH']",5,0.6726,7.9174,5.7675,"[0.065, -1.691, -1.465, 0.849, -0.031, 0.8, -0.709, 0.86]"

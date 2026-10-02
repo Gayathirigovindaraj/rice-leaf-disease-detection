@@ -1,5 +1,5 @@
 """
-Commit everything and (re)create the stage1-frozen tag using dulwich
+Commit everything and (re)create the phase7-done tag using dulwich
 (git.exe is not installed on this machine).  Run from d:\\capstone:
 
     python -u freeze_stage1.py
@@ -15,8 +15,8 @@ from dulwich.repo import Repo
 
 REPO = "."
 AUTHOR = b"mailt <mailt@localhost>"
-TAG = b"stage1-frozen"
-MESSAGE = b"Stage 1 freeze: verified independent check and phase 6 scenarios"
+TAG = b"phase7-done"
+MESSAGE = b"Phase 7 figures and verified reruns"
 
 
 def keep(path):

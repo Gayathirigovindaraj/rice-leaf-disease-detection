@@ -1,0 +1,4 @@
+model,features,no19_s1_r2,no19_s1_rmse,no19_s1_mae
+M1: Stage Only,['stage'],0.8439,5.4679,3.927
+M2: Stage + Season,"['stage', 'season_kharif']",0.9268,3.7431,3.1024
+M3: Stage + Season + Base Weather,"['stage', 'season_kharif', 'tmax', 'tmin', 'RH']",0.6152,8.5839,5.6823

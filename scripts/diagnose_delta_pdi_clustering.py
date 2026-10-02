@@ -135,10 +135,9 @@ def run_clustering_diagnostics():
     s1_sq = S_fe[1, rf_idx] ** 2
     print(f"\n   Total Meat Matrix diagonal element for RF_lag1 in FE model: M_fe[RF, RF] = sum_g (S_g,RF)^2 = {meat_fe_diag_rf:.1f}")
     print(f"   Block 1 component alone: (S_1,RF)^2 = {s1_sq:.1f} ({s1_sq / meat_fe_diag_rf * 100:.1f}% of total diagonal meat!)")
-    print(f"   CLARIFICATION OF THE INCONSISTENCY:")
-    print("   - In the within-block FE model, (S_1,RF)^2 is indeed 1,054,419.7, and total M_fe[RF,RF] is 1,887,698.8.")
-    print("   - The figure '268.4' was the scalar term under an un-demeaned residual score normalization in preliminary scratch code.")
-    print("   - The actual meat diagonal element in the FE model is M[RF,RF] = 1,887,698.8, dominated 56% by Block 1 alone!")
+    print(f"   Block 1 dominance in meat matrix:")
+    print(f"   - In the within-block FE model, (S_1,RF)^2 is {s1_sq:.1f}, and total M_fe[RF,RF] is {meat_fe_diag_rf:.1f}.")
+    print(f"   - The meat diagonal element in the FE model is dominated {s1_sq / meat_fe_diag_rf * 100:.1f}% by Block 1 alone.")
     
     # Model C: Omit Block 1 (RE-FITTED on remaining 7 blocks)
     df_no1 = df_d[df_d["block"] != 1].copy().reset_index(drop=True)
@@ -192,11 +191,14 @@ def run_clustering_diagnostics():
     beta_bar = np.mean(jackknife_betas)
     se_jackknife = np.sqrt(((G - 1.0) / G) * np.sum((jackknife_betas - beta_bar)**2))
     t_jackknife = m_fe.params["RF_lag1"] / se_jackknife
+    t_crit = stats.t.ppf(0.975, df=G - 1)
+    ci_jk_lower = m_fe.params['RF_lag1'] - t_crit * se_jackknife
+    ci_jk_upper = m_fe.params['RF_lag1'] + t_crit * se_jackknife
     print(f"\nFull Model Beta:       {m_fe.params['RF_lag1']:.5f}")
     print(f"Jackknife Mean Beta:   {beta_bar:.5f}")
     print(f"Jackknife SE:          {se_jackknife:.5f}")
     print(f"Jackknife t-statistic: {t_jackknife:.3f}")
-    print(f"95% Jackknife CI:      [{m_fe.params['RF_lag1'] - 1.96 * se_jackknife:.5f}, {m_fe.params['RF_lag1'] + 1.96 * se_jackknife:.5f}]")
+    print(f"95% Jackknife CI (t, df={G-1}): [{ci_jk_lower:.5f}, {ci_jk_upper:.5f}]")
     
     print("\n" + "=" * 80)
     print("5. EXPLANATION OF NON-MONOTONE WEBB BOOTSTRAP P-VALUES")
@@ -283,6 +285,7 @@ def run_clustering_diagnostics():
             "jackknife_mean_beta": round(float(beta_bar), 5),
             "jackknife_se": round(float(se_jackknife), 5),
             "jackknife_t": round(float(t_jackknife), 3),
+            "ci_95_t_df7": [round(float(ci_jk_lower), 5), round(float(ci_jk_upper), 5)],
             "per_omitted_block_betas": [round(b, 5) for b in jackknife_betas]
         },
         "meat_matrices_and_scores": {

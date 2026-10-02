@@ -1,0 +1,404 @@
+{
+  "original_stage_only": [
+    {
+      "configuration": "XGB (max_depth=3, n_est=50, default lr=0.3, random_state=42)",
+      "features": "['stage']",
+      "s1_r2": 0.7186,
+      "s1_rmse": 7.3411
+    },
+    {
+      "configuration": "XGB (max_depth=3, n_est=50, lr=0.05, random_state=42)",
+      "features": "['stage']",
+      "s1_r2": 0.5049,
+      "s1_rmse": 9.737
+    },
+    {
+      "configuration": "XGB (max_depth=3, n_est=50, lr=0.10, random_state=42)",
+      "features": "['stage']",
+      "s1_r2": 0.6239,
+      "s1_rmse": 8.487
+    }
+  ],
+  "climatology_baseline": {
+    "r2": 0.7953332733850731,
+    "rmse": 6.260362837181758,
+    "mae": 4.565352515690053
+  },
+  "nested_tuning_all_8_blocks": [
+    {
+      "model": "M1: Stage Only",
+      "features": [
+        "stage"
+      ],
+      "n_features": 1,
+      "outer_s1_r2": 0.7035,
+      "outer_s1_rmse": 7.5346,
+      "outer_s1_mae": 5.5172,
+      "per_block_within_r2": [
+        -0.608,
+        -1.346,
+        -4.785,
+        0.907,
+        0.337,
+        0.885,
+        0.046,
+        0.811
+      ],
+      "selected_params_summary": [
+        {
+          "n_estimators": 200,
+          "min_child_weight": 0,
+          "max_depth": 5,
+          "learning_rate": 0.05
+        },
+        {
+          "n_estimators": 100,
+          "min_child_weight": 0,
+          "max_depth": 2,
+          "learning_rate": 0.3
+        },
+        {
+          "n_estimators": 100,
+          "min_child_weight": 0,
+          "max_depth": 2,
+          "learning_rate": 0.3
+        },
+        {
+          "n_estimators": 100,
+          "min_child_weight": 0,
+          "max_depth": 2,
+          "learning_rate": 0.3
+        },
+        {
+          "n_estimators": 200,
+          "min_child_weight": 5,
+          "max_depth": 4,
+          "learning_rate": 0.2
+        },
+        {
+          "n_estimators": 100,
+          "min_child_weight": 0,
+          "max_depth": 2,
+          "learning_rate": 0.3
+        },
+        {
+          "n_estimators": 100,
+          "min_child_weight": 0,
+          "max_depth": 2,
+          "learning_rate": 0.3
+        },
+        {
+          "n_estimators": 200,
+          "min_child_weight": 0,
+          "max_depth": 5,
+          "learning_rate": 0.05
+        }
+      ]
+    },
+    {
+      "model": "M2: Stage + Season",
+      "features": [
+        "stage",
+        "season_kharif"
+      ],
+      "n_features": 2,
+      "outer_s1_r2": 0.788,
+      "outer_s1_rmse": 6.3716,
+      "outer_s1_mae": 4.845,
+      "per_block_within_r2": [
+        0.532,
+        -1.053,
+        -0.989,
+        0.928,
+        0.691,
+        0.917,
+        0.448,
+        0.778
+      ],
+      "selected_params_summary": [
+        {
+          "n_estimators": 50,
+          "min_child_weight": 1,
+          "max_depth": 2,
+          "learning_rate": 0.2
+        },
+        {
+          "n_estimators": 100,
+          "min_child_weight": 3,
+          "max_depth": 3,
+          "learning_rate": 0.05
+        },
+        {
+          "n_estimators": 30,
+          "min_child_weight": 0,
+          "max_depth": 2,
+          "learning_rate": 0.2
+        },
+        {
+          "n_estimators": 50,
+          "min_child_weight": 3,
+          "max_depth": 6,
+          "learning_rate": 0.05
+        },
+        {
+          "n_estimators": 30,
+          "min_child_weight": 1,
+          "max_depth": 5,
+          "learning_rate": 0.1
+        },
+        {
+          "n_estimators": 100,
+          "min_child_weight": 0,
+          "max_depth": 2,
+          "learning_rate": 0.05
+        },
+        {
+          "n_estimators": 30,
+          "min_child_weight": 5,
+          "max_depth": 6,
+          "learning_rate": 0.1
+        },
+        {
+          "n_estimators": 100,
+          "min_child_weight": 0,
+          "max_depth": 2,
+          "learning_rate": 0.05
+        }
+      ]
+    },
+    {
+      "model": "M3: Stage + Season + Base Weather",
+      "features": [
+        "stage",
+        "season_kharif",
+        "tmax",
+        "tmin",
+        "RH"
+      ],
+      "n_features": 5,
+      "outer_s1_r2": 0.6726,
+      "outer_s1_rmse": 7.9174,
+      "outer_s1_mae": 5.7675,
+      "per_block_within_r2": [
+        0.065,
+        -1.691,
+        -1.465,
+        0.849,
+        -0.031,
+        0.8,
+        -0.709,
+        0.86
+      ],
+      "selected_params_summary": [
+        {
+          "n_estimators": 200,
+          "min_child_weight": 0,
+          "max_depth": 3,
+          "learning_rate": 0.05
+        },
+        {
+          "n_estimators": 100,
+          "min_child_weight": 0,
+          "max_depth": 2,
+          "learning_rate": 0.05
+        },
+        {
+          "n_estimators": 200,
+          "min_child_weight": 0,
+          "max_depth": 3,
+          "learning_rate": 0.05
+        },
+        {
+          "n_estimators": 100,
+          "min_child_weight": 0,
+          "max_depth": 2,
+          "learning_rate": 0.05
+        },
+        {
+          "n_estimators": 200,
+          "min_child_weight": 5,
+          "max_depth": 4,
+          "learning_rate": 0.2
+        },
+        {
+          "n_estimators": 100,
+          "min_child_weight": 1,
+          "max_depth": 4,
+          "learning_rate": 0.3
+        },
+        {
+          "n_estimators": 30,
+          "min_child_weight": 5,
+          "max_depth": 6,
+          "learning_rate": 0.3
+        },
+        {
+          "n_estimators": 100,
+          "min_child_weight": 0,
+          "max_depth": 2,
+          "learning_rate": 0.3
+        }
+      ]
+    }
+  ],
+  "paired_block_m2_vs_m3": [
+    {
+      "block": 0,
+      "year": 2019,
+      "season": "Kharif",
+      "cultivar": "ADT 43",
+      "n_weeks": 22,
+      "m2_rmse": 3.723,
+      "m3_rmse": 5.262,
+      "delta_rmse_m3_minus_m2": 1.539,
+      "m2_mae": 3.373,
+      "m3_mae": 4.669,
+      "m2_within_r2": 0.532,
+      "m3_within_r2": 0.065
+    },
+    {
+      "block": 1,
+      "year": 2019,
+      "season": "Rabi",
+      "cultivar": "BPT 5204",
+      "n_weeks": 17,
+      "m2_rmse": 13.372,
+      "m3_rmse": 15.309,
+      "delta_rmse_m3_minus_m2": 1.937,
+      "m2_mae": 10.879,
+      "m3_mae": 13.489,
+      "m2_within_r2": -1.053,
+      "m3_within_r2": -1.691
+    },
+    {
+      "block": 2,
+      "year": 2021,
+      "season": "Kharif",
+      "cultivar": "ADT 43",
+      "n_weeks": 18,
+      "m2_rmse": 3.951,
+      "m3_rmse": 4.398,
+      "delta_rmse_m3_minus_m2": 0.447,
+      "m2_mae": 3.452,
+      "m3_mae": 3.781,
+      "m2_within_r2": -0.989,
+      "m3_within_r2": -1.465
+    },
+    {
+      "block": 3,
+      "year": 2021,
+      "season": "Rabi",
+      "cultivar": "BPT 5204",
+      "n_weeks": 17,
+      "m2_rmse": 4.341,
+      "m3_rmse": 6.277,
+      "delta_rmse_m3_minus_m2": 1.936,
+      "m2_mae": 4.003,
+      "m3_mae": 3.935,
+      "m2_within_r2": 0.928,
+      "m3_within_r2": 0.849
+    },
+    {
+      "block": 4,
+      "year": 2022,
+      "season": "Kharif",
+      "cultivar": "ADT 43",
+      "n_weeks": 18,
+      "m2_rmse": 3.126,
+      "m3_rmse": 5.714,
+      "delta_rmse_m3_minus_m2": 2.588,
+      "m2_mae": 2.736,
+      "m3_mae": 4.929,
+      "m2_within_r2": 0.691,
+      "m3_within_r2": -0.031
+    },
+    {
+      "block": 5,
+      "year": 2022,
+      "season": "Rabi",
+      "cultivar": "BPT 5204",
+      "n_weeks": 17,
+      "m2_rmse": 4.835,
+      "m3_rmse": 7.505,
+      "delta_rmse_m3_minus_m2": 2.67,
+      "m2_mae": 4.238,
+      "m3_mae": 5.364,
+      "m2_within_r2": 0.917,
+      "m3_within_r2": 0.8
+    },
+    {
+      "block": 6,
+      "year": 2023,
+      "season": "Kharif",
+      "cultivar": "ADT 43",
+      "n_weeks": 18,
+      "m2_rmse": 4.826,
+      "m3_rmse": 8.494,
+      "delta_rmse_m3_minus_m2": 3.668,
+      "m2_mae": 4.079,
+      "m3_mae": 5.303,
+      "m2_within_r2": 0.448,
+      "m3_within_r2": -0.709
+    },
+    {
+      "block": 7,
+      "year": 2023,
+      "season": "Rabi",
+      "cultivar": "BPT 5204",
+      "n_weeks": 17,
+      "m2_rmse": 7.305,
+      "m3_rmse": 5.798,
+      "delta_rmse_m3_minus_m2": -1.507,
+      "m2_mae": 6.684,
+      "m3_mae": 5.186,
+      "m2_within_r2": 0.778,
+      "m3_within_r2": 0.86
+    }
+  ],
+  "no_2019_nested_tuning": [
+    {
+      "model": "M1: Stage Only",
+      "features": "['stage']",
+      "no19_s1_r2": 0.8439,
+      "no19_s1_rmse": 5.4679,
+      "no19_s1_mae": 3.927
+    },
+    {
+      "model": "M2: Stage + Season",
+      "features": "['stage', 'season_kharif']",
+      "no19_s1_r2": 0.9268,
+      "no19_s1_rmse": 3.7431,
+      "no19_s1_mae": 3.1024
+    },
+    {
+      "model": "M3: Stage + Season + Base Weather",
+      "features": "['stage', 'season_kharif', 'tmax', 'tmin', 'RH']",
+      "no19_s1_r2": 0.6152,
+      "no19_s1_rmse": 8.5839,
+      "no19_s1_mae": 5.6823
+    }
+  ],
+  "no_2019_specs_tmax": [
+    {
+      "specification": "Spec 3: + Stage + Season",
+      "no19_tmax_beta": -1.3934,
+      "no19_cluster_se": 0.3875,
+      "no19_t_stat": -3.596,
+      "no19_p_asymp": 0.0003
+    },
+    {
+      "specification": "Spec 4: + Rain + LWP",
+      "no19_tmax_beta": -1.302,
+      "no19_cluster_se": 0.3951,
+      "no19_t_stat": -3.295,
+      "no19_p_asymp": 0.001
+    },
+    {
+      "specification": "Spec 5: Full Physics (F3 Core)",
+      "no19_tmax_beta": -0.5713,
+      "no19_cluster_se": 0.13,
+      "no19_t_stat": -4.396,
+      "no19_p_asymp": 0.0
+    }
+  ]
+}

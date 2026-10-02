@@ -1,8 +1,3 @@
-Removed unwritten file: results/features_git_diff.patch
-Removed unwritten file: results/run_wild_cluster_bootstrap.py
-Removed unwritten file: results/s0_s1_side_by_side_table.csv
-Removed unwritten file: results/wild_cluster_bootstrap_table.csv
-Removed unwritten file: scripts/clean_unwritten_results.py
 [1] rows=249  exact duplicate rows=105 (42.2%)
     rows 39-143 identical to rows 144-248: True
 
@@ -21,7 +16,7 @@ features file: D:\capstone\data\processed\features_F3.csv  rows=144  blocks=[np.
 
 random-search grid: 48 configs, seed 42
 
-[3] M1 stage  features=['stage']  (91s)
+[3] M1 stage  features=['stage']  (227s)
     held-out block 0: chosen {'n_estimators': 200, 'min_child_weight': 0, 'max_depth': 5, 'learning_rate': 0.05}
     held-out block 1: chosen {'n_estimators': 100, 'min_child_weight': 0, 'max_depth': 2, 'learning_rate': 0.3}
     held-out block 2: chosen {'n_estimators': 100, 'min_child_weight': 0, 'max_depth': 2, 'learning_rate': 0.3}
@@ -41,7 +36,7 @@ random-search grid: 48 configs, seed 42
           6    6.35     5.43     0.046
           7    6.74     4.85     0.811
 
-[3] M2 stage+season  features=['stage', 'season_kharif']  (106s)
+[3] M2 stage+season  features=['stage', 'season_kharif']  (232s)
     held-out block 0: chosen {'n_estimators': 50, 'min_child_weight': 1, 'max_depth': 2, 'learning_rate': 0.2}
     held-out block 1: chosen {'n_estimators': 100, 'min_child_weight': 3, 'max_depth': 3, 'learning_rate': 0.05}
     held-out block 2: chosen {'n_estimators': 30, 'min_child_weight': 0, 'max_depth': 2, 'learning_rate': 0.2}
@@ -61,7 +56,7 @@ random-search grid: 48 configs, seed 42
           6    4.83     4.08     0.448
           7    7.30     6.68     0.778
 
-[3] M3 +tmax,tmin,RH  features=['stage', 'season_kharif', 'tmax', 'tmin', 'RH']  (75s)
+[3] M3 +tmax,tmin,RH  features=['stage', 'season_kharif', 'tmax', 'tmin', 'RH']  (240s)
     held-out block 0: chosen {'n_estimators': 200, 'min_child_weight': 0, 'max_depth': 3, 'learning_rate': 0.05}
     held-out block 1: chosen {'n_estimators': 100, 'min_child_weight': 0, 'max_depth': 2, 'learning_rate': 0.05}
     held-out block 2: chosen {'n_estimators': 200, 'min_child_weight': 0, 'max_depth': 3, 'learning_rate': 0.05}

@@ -1,0 +1,4 @@
+specification,no19_tmax_beta,no19_cluster_se,no19_t_stat,no19_p_asymp
+Spec 3: + Stage + Season,-1.3934,0.3875,-3.596,0.0003
+Spec 4: + Rain + LWP,-1.302,0.3951,-3.295,0.001
+Spec 5: Full Physics (F3 Core),-0.5713,0.13,-4.396,0.0

@@ -80,12 +80,9 @@ def verify_rf_and_tmax():
         print(f"  - Block {r['block']} ({r['year']} Rabi): {r['rf_total_mm']} mm (peak single-week RF = {r['rf_max_week_mm']} mm at week {r['rf_max_week_num']})")
     print("\nClimatological Context:")
     print("  Site: Annamalai University Experimental Farm, Cuddalore, coastal Tamil Nadu (11.39 N, 79.72 E).")
-    print("  Coastal Tamil Nadu receives substantial precipitation during the Northeast Monsoon (NEM, October - December).")
-    print("  IMD long-period normal NEM rainfall for Cuddalore district is ~700 mm.")
-    print("  In 2021, active Northeast Monsoon depressions resulted in recorded seasonal rainfall exceeding 1,180 mm district-wide,")
-    print("  with the on-site station gauge reporting 1,952.3 mm total (peak week: 614.0 mm).")
-    print("  In contrast, Kharif (June - September) is situated in the rain-shadow of the Western Ghats during the Southwest Monsoon,")
-    print("  receiving 90.5 to 219.9 mm total seasonal rainfall.")
+    print("  Coastal Tamil Nadu receives substantial precipitation during the Northeast Monsoon (NEM, October - December),")
+    print("  with the on-site station gauge reporting up to 1,952.3 mm total in 2021 (peak week: 614.0 mm).")
+    print("  In contrast, Kharif seasons receive 90.5 to 219.9 mm total seasonal rainfall.")
 
     # 4. Temperature Change Explanation: 31.8 C vs 32.0 C
     kharif_rows = df.iloc[[i for b in blocks if b["season"] == "Kharif" for i in range(b["start"], b["end"]+1)]]

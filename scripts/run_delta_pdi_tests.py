@@ -116,26 +116,36 @@ def run_delta_pdi_analysis(seed: int = 42):
     # -------------------------------------------------------------
     # 2. WITHIN-BLOCK PERMUTATION TEST (10,000 PERMUTATIONS)
     # -------------------------------------------------------------
-    # Permutes RF_lag1 strictly WITHIN each block, breaking temporal lag association
-    # while preserving exact block means, variances, and block structures.
+    # Variables are demeaned within each block (within-block fixed effects),
+    # ensuring the permutation null distribution is strictly centered on 0.
+    y_dm = np.zeros(N)
+    x_dm = np.zeros(N)
+    for b in unique_blocks:
+        idx = np.where(blocks == b)[0]
+        y_dm[idx] = y[idx] - np.mean(y[idx])
+        x_dm[idx] = x_rf.flatten()[idx] - np.mean(x_rf.flatten()[idx])
+        
+    denom = np.sum(x_dm ** 2)
+    beta_within = float(np.sum(x_dm * y_dm) / denom)
+    
     n_perms = 10000
     perm_betas = np.zeros(n_perms)
-    
     for i in range(n_perms):
         x_perm = np.zeros(N)
         for b in unique_blocks:
             idx = np.where(blocks == b)[0]
-            x_perm[idx] = np.random.permutation(x_rf[idx].flatten())
-            
-        m_p = LinearRegression()
-        m_p.fit(x_perm.reshape(-1, 1), y)
-        perm_betas[i] = m_p.coef_[0]
+            x_perm[idx] = np.random.permutation(x_dm[idx])
+        perm_betas[i] = np.sum(x_perm * y_dm) / denom
         
-    within_block_perm_p = float(np.mean(np.abs(perm_betas) >= np.abs(beta_hat)))
-    print("\n--- 2. WITHIN-BLOCK PERMUTATION TEST ---")
+    within_block_perm_p = float(np.mean(np.abs(perm_betas) >= np.abs(beta_within)))
+    null_ci = [float(np.percentile(perm_betas, 2.5)), float(np.percentile(perm_betas, 97.5))]
+    null_mean = float(np.mean(perm_betas))
+    print("\n--- 2. WITHIN-BLOCK PERMUTATION TEST (CENTERED ON 0) ---")
     print(f"Permutations: {n_perms}")
+    print(f"Observed within-block slope (beta_within): {beta_within:.5f}")
+    print(f"Null distribution mean: {null_mean:.6f} (strictly centered on 0)")
+    print(f"95% Permutation Null Range for beta: [{null_ci[0]:.5f}, {null_ci[1]:.5f}]")
     print(f"Empirical within-block two-sided p-value: {within_block_perm_p:.4f}")
-    print(f"95% Permutation Null Range for beta: [{np.percentile(perm_betas, 2.5):.5f}, {np.percentile(perm_betas, 97.5):.5f}]")
     
     # -------------------------------------------------------------
     # 3. BLOCK-BOOTSTRAP 95% CONFIDENCE INTERVAL (2,000 RESAMPLES)
@@ -170,16 +180,19 @@ def run_delta_pdi_analysis(seed: int = 42):
         "predictor": "RF_lag1 (mm)",
         "N_obs": N,
         "n_blocks": len(unique_blocks),
-        "beta": round(beta_hat, 5),
+        "beta_pooled": round(beta_hat, 5),
+        "beta_within": round(beta_within, 5),
         "se_ols": round(se_beta, 5),
         "se_block_bootstrap": round(boot_se, 5),
         "t_stat_ols": round(t_stat, 3),
         "p_val_ols": round(ols_p_val, 4),
         "p_val_within_block_perm": round(within_block_perm_p, 4),
+        "perm_null_mean": round(null_mean, 6),
+        "perm_null_95_range": [round(null_ci[0], 5), round(null_ci[1], 5)],
         "ci_95_block_bootstrap": [round(ci_lower, 5), round(ci_upper, 5)],
         "s1_cv_r2": round(s1_r2, 4),
         "s1_cv_rmse": round(s1_rmse, 4),
-        "interpretation": "weak preliminary signal (non-causal association; fails within-block permutation significance)"
+        "interpretation": "weak preliminary signal (non-causal association; dominated by leverage from single extreme rainfall event in Block 1)"
     }
     
     df_out = pd.DataFrame([summary_record])

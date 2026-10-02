@@ -12,6 +12,10 @@
     "jackknife_mean_beta": 0.0101,
     "jackknife_se": 0.00289,
     "jackknife_t": 3.545,
+    "ci_95_t_df7": [
+      0.00341,
+      0.01706
+    ],
     "per_omitted_block_betas": [
       0.0102,
       0.01195,
