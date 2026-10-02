@@ -1,0 +1,5 @@
+model,features,s1_r2,s1_rmse
+climatology baseline,"stage, season_kharif (training block interpolation)",0.7953,6.2604
+M1 stage,stage,0.7035,7.5346
+M2 stage+season,"stage, season_kharif",0.788,6.3716
+"M3 +tmax,tmin,RH","stage, season_kharif, tmax, tmin, RH",0.6726,7.9174

@@ -1,0 +1,9 @@
+block,year,season,cultivar,n_weeks,integer_week_offset,best_start_date,best_end_date,r_tmean_raw,r_tmean_anom,max_other_year_r,permutation_p,status
+0,2019,Kharif,ADT 43,22,-4,2019-03-04,2019-08-04,0.806,0.262,0.872,0.25,Ambiguous
+1,2019,Rabi,BPT 5204,17,4,2019-09-12,2020-01-08,0.631,0.191,0.723,0.333,Ambiguous
+2,2021,Kharif,ADT 43,18,0,2021-04-01,2021-08-04,0.933,0.232,0.62,0.0,Consistent with nominal label
+3,2021,Rabi,BPT 5204,17,3,2021-09-05,2022-01-01,0.853,0.509,0.728,0.0,Consistent with nominal label
+4,2022,Kharif,ADT 43,18,-4,2022-03-04,2022-07-07,0.557,0.191,0.521,0.0,Consistent with nominal label
+5,2022,Rabi,BPT 5204,17,3,2022-09-05,2023-01-01,0.887,0.385,0.832,0.0,Consistent with nominal label
+6,2023,Kharif,ADT 43,18,0,2023-04-01,2023-08-04,0.767,0.412,0.571,0.0,Consistent with nominal label
+7,2023,Rabi,BPT 5204,17,-4,2023-07-18,2023-11-13,0.856,0.5,0.894,0.25,Ambiguous

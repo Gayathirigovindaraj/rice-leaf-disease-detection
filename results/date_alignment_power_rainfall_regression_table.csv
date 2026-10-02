@@ -1,0 +1,3 @@
+rainfall_source,beta,clustered_se,t_statistic,p_asymptotic,p_webb_wild_boot,r_squared
+Package Station Rainfall (rbsd.csv),0.01024,0.00204,5.02,0.0,0.0493,0.3564
+NASA POWER Aligned Rainfall (PRECTOTCORR),0.01396,0.00491,2.841,0.0045,0.0799,0.236

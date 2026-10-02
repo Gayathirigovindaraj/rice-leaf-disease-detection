@@ -1,0 +1,90 @@
+Removed unwritten file: results/features_git_diff.patch
+Removed unwritten file: results/run_wild_cluster_bootstrap.py
+Removed unwritten file: results/s0_s1_side_by_side_table.csv
+Removed unwritten file: results/wild_cluster_bootstrap_table.csv
+Removed unwritten file: scripts/clean_unwritten_results.py
+[1] rows=249  exact duplicate rows=105 (42.2%)
+    rows 39-143 identical to rows 144-248: True
+
+features file: D:\capstone\data\processed\features_F3.csv  rows=144  blocks=[np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7)]
+
+[2] Seasonal-climatology baseline (S1):  R2=0.7953  RMSE=6.2604
+    per-block (climatology):  block  RMSE  bias  within-R2
+          0    3.61    -3.28     0.560
+          1   13.42   -10.80    -1.069
+          2    3.83     2.28    -0.870
+          3    3.53     1.18     0.952
+          4    3.08    -2.54     0.700
+          5    4.64     2.67     0.923
+          6    4.31     3.61     0.560
+          7    7.46     6.94     0.768
+
+random-search grid: 48 configs, seed 42
+
+[3] M1 stage  features=['stage']  (91s)
+    held-out block 0: chosen {'n_estimators': 200, 'min_child_weight': 0, 'max_depth': 5, 'learning_rate': 0.05}
+    held-out block 1: chosen {'n_estimators': 100, 'min_child_weight': 0, 'max_depth': 2, 'learning_rate': 0.3}
+    held-out block 2: chosen {'n_estimators': 100, 'min_child_weight': 0, 'max_depth': 2, 'learning_rate': 0.3}
+    held-out block 3: chosen {'n_estimators': 100, 'min_child_weight': 0, 'max_depth': 2, 'learning_rate': 0.3}
+    held-out block 4: chosen {'n_estimators': 200, 'min_child_weight': 5, 'max_depth': 4, 'learning_rate': 0.2}
+    held-out block 5: chosen {'n_estimators': 100, 'min_child_weight': 0, 'max_depth': 2, 'learning_rate': 0.3}
+    held-out block 6: chosen {'n_estimators': 100, 'min_child_weight': 0, 'max_depth': 2, 'learning_rate': 0.3}
+    held-out block 7: chosen {'n_estimators': 200, 'min_child_weight': 0, 'max_depth': 5, 'learning_rate': 0.05}
+    >>> M1 stage: S1 R2=0.7035  RMSE=7.5346
+    per-block (M1 stage):  block  RMSE  bias  within-R2
+          0    6.90     1.68    -0.608
+          1   14.29   -12.42    -1.346
+          2    6.74     4.24    -4.785
+          3    4.93    -1.37     0.907
+          4    4.58    -2.03     0.337
+          5    5.68     0.09     0.885
+          6    6.35     5.43     0.046
+          7    6.74     4.85     0.811
+
+[3] M2 stage+season  features=['stage', 'season_kharif']  (106s)
+    held-out block 0: chosen {'n_estimators': 50, 'min_child_weight': 1, 'max_depth': 2, 'learning_rate': 0.2}
+    held-out block 1: chosen {'n_estimators': 100, 'min_child_weight': 3, 'max_depth': 3, 'learning_rate': 0.05}
+    held-out block 2: chosen {'n_estimators': 30, 'min_child_weight': 0, 'max_depth': 2, 'learning_rate': 0.2}
+    held-out block 3: chosen {'n_estimators': 50, 'min_child_weight': 3, 'max_depth': 6, 'learning_rate': 0.05}
+    held-out block 4: chosen {'n_estimators': 30, 'min_child_weight': 1, 'max_depth': 5, 'learning_rate': 0.1}
+    held-out block 5: chosen {'n_estimators': 100, 'min_child_weight': 0, 'max_depth': 2, 'learning_rate': 0.05}
+    held-out block 6: chosen {'n_estimators': 30, 'min_child_weight': 5, 'max_depth': 6, 'learning_rate': 0.1}
+    held-out block 7: chosen {'n_estimators': 100, 'min_child_weight': 0, 'max_depth': 2, 'learning_rate': 0.05}
+    >>> M2 stage+season: S1 R2=0.7880  RMSE=6.3716
+    per-block (M2 stage+season):  block  RMSE  bias  within-R2
+          0    3.72    -3.37     0.532
+          1   13.37   -10.88    -1.053
+          2    3.95     2.45    -0.989
+          3    4.34     0.29     0.928
+          4    3.13    -2.37     0.691
+          5    4.84     2.44     0.917
+          6    4.83     4.08     0.448
+          7    7.30     6.68     0.778
+
+[3] M3 +tmax,tmin,RH  features=['stage', 'season_kharif', 'tmax', 'tmin', 'RH']  (75s)
+    held-out block 0: chosen {'n_estimators': 200, 'min_child_weight': 0, 'max_depth': 3, 'learning_rate': 0.05}
+    held-out block 1: chosen {'n_estimators': 100, 'min_child_weight': 0, 'max_depth': 2, 'learning_rate': 0.05}
+    held-out block 2: chosen {'n_estimators': 200, 'min_child_weight': 0, 'max_depth': 3, 'learning_rate': 0.05}
+    held-out block 3: chosen {'n_estimators': 100, 'min_child_weight': 0, 'max_depth': 2, 'learning_rate': 0.05}
+    held-out block 4: chosen {'n_estimators': 200, 'min_child_weight': 5, 'max_depth': 4, 'learning_rate': 0.2}
+    held-out block 5: chosen {'n_estimators': 100, 'min_child_weight': 1, 'max_depth': 4, 'learning_rate': 0.3}
+    held-out block 6: chosen {'n_estimators': 30, 'min_child_weight': 5, 'max_depth': 6, 'learning_rate': 0.3}
+    held-out block 7: chosen {'n_estimators': 100, 'min_child_weight': 0, 'max_depth': 2, 'learning_rate': 0.3}
+    >>> M3 +tmax,tmin,RH: S1 R2=0.6726  RMSE=7.9174
+    per-block (M3 +tmax,tmin,RH):  block  RMSE  bias  within-R2
+          0    5.26    -4.67     0.065
+          1   15.31   -13.49    -1.691
+          2    4.40     3.78    -1.465
+          3    6.28     0.84     0.849
+          4    5.71    -1.12    -0.031
+          5    7.51    -0.21     0.800
+          6    8.49     4.64    -0.709
+          7    5.80     5.19     0.860
+
+SUMMARY (S1, pooled)
+  climatology baseline : R2=0.7953  RMSE=6.260
+  M1 stage            : R2=0.7035  RMSE=7.535
+  M2 stage+season     : R2=0.7880  RMSE=6.372
+  M3 +tmax,tmin,RH    : R2=0.6726  RMSE=7.917
+
+Saved summary to: D:\capstone\results\independent_check_summary.csv

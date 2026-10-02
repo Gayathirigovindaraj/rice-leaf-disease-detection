@@ -1,9 +1,0 @@
-# ==============================================================================
-# PLACEHOLDER_UNVERIFIED: DO NOT USE FOR CITATION OR EMPIRICAL CLAIMS
-# ==============================================================================
-# Superseded by literature_damage_meta_table_PLACEHOLDER_UNVERIFIED.csv.
-# ==============================================================================
-study_id,location,variety,severity_metric,severity_val,yield_loss_pct,citation_unverified
-Savary_2000,Tropical Asia,IR64,PDI,15.0,6.5,"UNVERIFIED PLACEHOLDER"
-Savary_2000,Tropical Asia,IR64,PDI,30.0,14.2,"UNVERIFIED PLACEHOLDER"
-Savary_2000,Tropical Asia,IR64,PDI,45.0,22.8,"UNVERIFIED PLACEHOLDER"

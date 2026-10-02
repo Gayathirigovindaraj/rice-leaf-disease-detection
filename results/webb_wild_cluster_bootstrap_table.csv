@@ -1,6 +1,6 @@
-specification,tmax_coef,cluster_se,t_stat,p_asymptotic,count_exceed,B,p_webb_wild_boot,inference
-Spec 1: Paper Baseline,-2.336,0.442,-5.285,0.0,18,1999,0.0095,Significant (p < 0.01)
-Spec 2: + Stage,-1.7826,0.2992,-5.959,0.0,6,1999,0.0035,Significant (p < 0.01)
-Spec 3: + Stage + Season,-1.0022,0.4391,-2.283,0.0225,81,1999,0.041,Borderline Significant (p ~ 0.05)
-Spec 4: + Rain + LWP,-1.0166,0.4134,-2.459,0.0139,82,1999,0.0415,Borderline Significant (p ~ 0.05)
-Spec 5: Full Physics (F3 Core),-0.9082,0.3579,-2.538,0.0112,115,1999,0.058,Not Significant (p > 0.05)
+specification,tmax_coef,cluster_se,t_stat,p_asymptotic,count_exceed,B,p_webb_wild_boot,se_monte_carlo,inference
+Spec 1: Paper Baseline,-2.336,0.442,-5.285,0.0,107,9999,0.0108,0.00103,Significant (p < 0.05)
+Spec 2: + Stage,-1.7826,0.2992,-5.959,0.0,44,9999,0.0045,0.00067,Significant (p < 0.01)
+Spec 3: + Stage + Season,-1.0022,0.4391,-2.283,0.0225,482,9999,0.0483,0.00214,Borderline (p ~ 0.05)
+Spec 4: + Rain + LWP,-1.0166,0.4134,-2.459,0.0139,409,9999,0.041,0.00198,Borderline (p ~ 0.05)
+Spec 5: Full Physics (F3 Core),-0.9082,0.3579,-2.538,0.0112,594,9999,0.0595,0.00237,Borderline (p ~ 0.05)

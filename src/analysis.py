@@ -39,101 +39,16 @@ def run_nested_ols_sign_test(df: pd.DataFrame) -> pd.DataFrame:
         ("Spec 5: Full Physics (F3 Core)", ["tmax", "tmin", "RH", "stage", "season_kharif", "RF", "LWP", "cum_gdd", "dewpoint_depression"])
     ]
     
-    records = []
-    groups = df["block"].values
-    unique_groups = np.unique(groups)
-
-    G = len(unique_groups)
-    N = len(df)
-    D = np.zeros((N, G))
-    group_map = {g: i for i, g in enumerate(unique_groups)}
-    for row_idx, g in enumerate(groups):
-        D[row_idx, group_map[g]] = 1.0
-
-    for spec_name, feat_cols in specs:
-        X_df = sm.add_constant(df[feat_cols])
-        X = X_df.values
-        p = X.shape[1]
-        y = df["PDI"].values
-        var_idx = list(X_df.columns).index("tmax")
+    try:
+        from scripts.run_webb_wild_cluster_bootstrap import run_webb_wild_cluster_bootstrap
+    except Exception:
+        import sys
+        sys.path.append("scripts")
+        from run_webb_wild_cluster_bootstrap import run_webb_wild_cluster_bootstrap
         
-        # OLS projection
-        XtX = X.T @ X
-        XtX_inv = np.linalg.inv(XtX)
-        H = XtX_inv @ X.T
-        beta_hat = H @ y
-        e_orig = y - X @ beta_hat
-        
-        S_orig = (X * e_orig[:, None]).T @ D
-        meat_orig = S_orig @ S_orig.T
-        df_c = (G / (G - 1.0)) * ((N - 1.0) / (N - p))
-        V_orig = df_c * (XtX_inv @ meat_orig @ XtX_inv)
-        se = float(np.sqrt(V_orig[var_idx, var_idx]))
-        coef = float(beta_hat[var_idx])
-        t_stat = float(coef / se)
-        
-        # Asymptotic p-value and CIs
-        p_val = float(2.0 * (1.0 - stats.norm.cdf(np.abs(t_stat))))
-        ci_low = float(coef - 1.96 * se)
-        ci_high = float(coef + 1.96 * se)
-        
-        # R-squared
-        ss_tot = np.sum((y - np.mean(y))**2)
-        ss_res = np.sum(e_orig**2)
-        r2 = float(1.0 - ss_res / ss_tot)
-        r2_adj = float(1.0 - (ss_res / (N - p)) / (ss_tot / (N - 1.0)))
-        
-        # Restricted model under H0: beta_tmax = 0
-        feats_r = [c for c in feat_cols if c != "tmax"]
-        if len(feats_r) > 0:
-            Xr_df = sm.add_constant(df[feats_r])
-            Xr = Xr_df.values
-            Hr = np.linalg.inv(Xr.T @ Xr) @ Xr.T
-            beta_r = Hr @ y
-            y_hat_r = Xr @ beta_r
-        else:
-            Xr = np.ones((N, 1))
-            beta_r = np.mean(y)
-            y_hat_r = np.full(N, beta_r)
-        e_r = y - y_hat_r
-        
-        # Webb 6-point wild cluster bootstrap reps (B=1999)
-        B = 1999
-        np.random.seed(42)
-        webb_weights = np.array([-np.sqrt(1.5), -1.0, -np.sqrt(0.5), np.sqrt(0.5), 1.0, np.sqrt(1.5)])
-        webb_draws = np.random.choice(webb_weights, size=(B, G))
-        t_boot = np.zeros(B)
-        for b_idx in range(B):
-            w_b = D @ webb_draws[b_idx]
-            y_star = y_hat_r + w_b * e_r
-            beta_star = H @ y_star
-            e_star = y_star - X @ beta_star
-            S_b = (X * e_star[:, None]).T @ D
-            meat_b = S_b @ S_b.T
-            V_b = df_c * (XtX_inv @ meat_b @ XtX_inv)
-            se_star = np.sqrt(max(1e-12, V_b[var_idx, var_idx]))
-            t_boot[b_idx] = beta_star[var_idx] / se_star
-            
-        count_exceed = int(np.sum(np.abs(t_boot) >= np.abs(t_stat)))
-        p_webb = float((count_exceed + 1.0) / (B + 1.0))
-        
-        records.append({
-            "specification": spec_name,
-            "predictors": ", ".join(feat_cols),
-            "n_predictors": len(feat_cols),
-            "tmax_coef": round(coef, 4),
-            "tmax_se": round(se, 4),
-            "t_statistic": round(t_stat, 3),
-            "p_value_asymp": round(p_val, 4),
-            "p_value_webb_boot": round(p_webb, 4),
-            "ci_95_lower": round(ci_low, 4),
-            "ci_95_upper": round(ci_high, 4),
-            "r_squared": round(r2, 4),
-            "r_squared_adj": round(r2_adj, 4)
-        })
-
-        
-    return pd.DataFrame(records)
+    run_webb_wild_cluster_bootstrap(df, specs, B=9999)
+    df_nested = pd.read_csv("results/tmax_nested_specs_table.csv")
+    return df_nested
 
 
 def compute_within_block_detrended_corrs(df: pd.DataFrame) -> Dict[str, Any]:
@@ -341,13 +256,13 @@ def run_phase5_analysis(
 
 ### Key Scientific Findings:
 1. **Confirmation of the Paper's Anomaly:**
-   - In the paper's naive specification (Spec 1: `PDI ~ tmax + tmin + RH`), `tmax` has a steep negative coefficient of **$-2.3360$** ($p < 0.0001$, 95% CI: $[-3.20, -1.47]$).
+   - In the paper's naive specification (Spec 1: `PDI ~ tmax + tmin + RH`), `tmax` has a steep negative coefficient of **$-2.3360$** ($p_{asymp} < 0.0001$, Webb wild bootstrap $p = 0.0108$, 95% CI: $[-3.20, -1.47]$).
 2. **Confounding Demolition & Weakening Evidence:**
    - When ontogenetic `stage` and seasonal dummy `season_kharif` are introduced (Spec 3), the negative slope **shrinks by >57%** (from -2.3360 to -1.0022).
-   - Statistical significance weakens to borderline under Webb wild cluster bootstrap (p = 0.0410).
-   - When rainfall (`RF`) and Leaf Wetness Proxy (`LWP`, derived proxy) are included (Spec 4), the coefficient remains -1.0166 with borderline p = 0.0415.
-   - In the full physics specification (Spec 5: adding cumulative GDD and dewpoint depression derived proxy), tmax shrinks to -0.9082 and becomes **statistically non-significant** under Webb bootstrap (p = 0.0580 > 0.05).
-   - There is NO definitive proof of thermal suppression; the apparent negative slope was largely driven by seasonal and ontogenetic confounding.
+   - Statistical significance weakens to borderline under Webb wild cluster bootstrap ($p = 0.0483 \pm 0.0021$, borderline $p \approx 0.05$).
+   - When rainfall (`RF`) and Leaf Wetness Proxy (`LWP`, derived proxy) are included (Spec 4), the coefficient remains -1.0166 with borderline significance ($p = 0.0410 \pm 0.0020$, borderline $p \approx 0.05$).
+   - In the full physics specification (Spec 5: adding cumulative GDD and dewpoint depression derived proxy), tmax shrinks to -0.9082 and becomes borderline / non-significant under Webb bootstrap ($p = 0.0595 \pm 0.0024$, borderline $p \approx 0.05$).
+   - **Agronomic Rewording:** The tmax coefficient is negative in every linear fit, but is an empirical association confounded by season and cultivar (cooler Rabi seasons coincide with Northeast Monsoon moisture, terminal epidemic maturity, and the highly susceptible cultivar BPT 5204). Specs 3–5 hover consistently in the borderline region ($p \sim 0.04–0.06$).
 
 ---
 

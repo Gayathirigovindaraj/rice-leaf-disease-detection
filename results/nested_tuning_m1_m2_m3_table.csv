@@ -1,4 +1,0 @@
-model,features,n_features,outer_s1_r2,outer_s1_rmse,per_block_within_r2
-M1: Stage Only,['stage'],1,0.7128,7.4159,"[-0.386, -1.348, -4.804, 0.898, 0.554, 0.875, 0.047, 0.83]"
-M2: Stage + Season,"['stage', 'season_kharif']",2,0.7906,6.3318,"[0.53, -1.053, -0.96, 0.929, 0.679, 0.917, 0.545, 0.778]"
-M3: Stage + Season + Base Weather,"['stage', 'season_kharif', 'tmax', 'tmin', 'RH']",5,0.6896,7.7094,"[0.183, -1.691, -1.371, 0.846, -0.017, 0.874, -0.663, 0.858]"

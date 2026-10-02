@@ -1,0 +1,59 @@
+{
+  "residual_icc": {
+    "model": "delta_PDI ~ 1 + RF_lag1 (Pooled Bivariate OLS)",
+    "N": 136,
+    "G": 8,
+    "icc": 0.074903,
+    "sigma2_between": 0.195925,
+    "sigma2_within": 2.419783
+  },
+  "block_jackknife": {
+    "full_beta": 0.01024,
+    "jackknife_mean_beta": 0.0101,
+    "jackknife_se": 0.00289,
+    "jackknife_t": 3.545,
+    "per_omitted_block_betas": [
+      0.0102,
+      0.01195,
+      0.01031,
+      0.00766,
+      0.01026,
+      0.00988,
+      0.01032,
+      0.01019
+    ]
+  },
+  "meat_matrices_and_scores": {
+    "M_biv_rf_diag": 3406888.46,
+    "M_fe_rf_diag": 1884684.71,
+    "M_no1_rf_diag": 53981.16,
+    "S_1_rf_squared": 1054418.09,
+    "block_scores_fe": [
+      28.475,
+      -1026.849,
+      -51.193,
+      878.906,
+      -18.381,
+      220.948,
+      -64.403,
+      32.497
+    ]
+  },
+  "non_monotone_p_explanation": {
+    "spec1_linear": {
+      "t": 5.02,
+      "p_webb": 0.0493,
+      "q95_null": 5.01
+    },
+    "spec2_log": {
+      "t": 2.741,
+      "p_webb": 0.0254,
+      "q95_null": 2.36
+    },
+    "spec3_nonlinear_stage": {
+      "t": 6.06,
+      "p_webb": 0.0482,
+      "q95_null": 5.97
+    }
+  }
+}
