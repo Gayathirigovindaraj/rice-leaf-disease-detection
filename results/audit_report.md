@@ -59,7 +59,7 @@ After deduplication to the 144 unique weekly observations, the dataset partition
 ### Biological & Agronomic Confirmation:
 - **Kharif (Kuruvai):** ~18 weeks (22 in 2019), high temperatures (mean Tmax 35.36–36.53 °C; pooled mean 36.00 °C), lower rainfall (90.5–219.9 mm total; pooled mean 168.5 mm), lower terminal PDI (14.06–28.45%). Sown with cultivar ADT 43.
 - **Rabi (Samba / Thaladi):** ~17 weeks, lower temperatures (mean Tmax 31.57–32.42 °C; pooled mean 32.00 °C), intense North-East monsoon rainfall (815.1–1952.3 mm total; pooled mean 1281.3 mm), severe terminal PDI (43.56–49.56%). Sown with susceptible cultivar BPT 5204.
-- This stark contrast demonstrates Simpson's paradox: Rabi has cooler temperatures (~4.0 °C lower) but over 7.6x higher rainfall and much higher disease severity.
+- Kharif and Rabi differ in temperature, rainfall, cultivar and disease level; these are confounded.
 
 
 ---
