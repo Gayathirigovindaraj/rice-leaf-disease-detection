@@ -57,6 +57,8 @@ def main():
         "scripts/run_per_block_and_lobo_sensitivity.py",
         "scripts/run_date_alignment_cross_correlation.py",
         "src/analysis.py",
+        "scripts/compare_check.py",
+        "scripts/build_paper_tables.py",
         "scripts/stamp_provenance_and_metadata.py"
     ]
     

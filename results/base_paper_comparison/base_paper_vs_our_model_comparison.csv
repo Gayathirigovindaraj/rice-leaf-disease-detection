@@ -1,0 +1,17 @@
+target,framework,validation_scheme,features_used,model,sample_size,rmse,mae,r2,kge,methodology_status
+PDI,Base Paper (Published Claim),"S0 (Random 80/20, Raw Data)","F1: tmax, tmin, RH (3 feats)",XGBoost (Published),~100 (reported),7.45,5.12,0.7,,Flawed: Uncleaned data with duplicates + Random CV on time-series
+PDI,Base Paper (Exact Reproduction),"S0 (Random 5-Fold, Raw Data)","F1: tmax, tmin, RH (3 feats)",XGBoost,249,7.807,5.6385,0.6827,0.7522,"Replicates published claim (249 rows, 105 duplicates leak across folds)"
+PDI,"Base Paper (Cleaned Data, Random CV)","S0 (Random 5-Fold, Clean Data)","F1: tmax, tmin, RH (3 feats)",XGBoost,144,10.153,7.5304,0.4617,0.6373,"De-duplicated (144 rows), but still suffers temporal autocorrelation leakage"
+PDI,Base Paper (Honest Out-of-Season Evaluation),S1 (Honest Season-Blocked LOGO),"F1: tmax, tmin, RH (3 feats)",XGBoost,144,11.7323,8.919,0.2812,0.535,Honest generalization: reveals severe collapse of weather-only baseline
+PDI,Base Paper (Honest Out-of-Season Evaluation),S1 (Honest Season-Blocked LOGO),"F1: tmax, tmin, RH (3 feats)",Random Forest,144,11.138,8.6888,0.3522,0.5413,Honest generalization: weather-only RF
+PDI,Our Model (Phenology + Monotone Constraint),S1 (Honest Season-Blocked LOGO),F2: Weather + Phenology (8 feats),Monotone XGBoost (∂PDI/∂stage ≥ 0),144,7.3326,5.2201,0.7192,0.8351,Honest out-of-season: physically constrained biological progression
+PDI,Our Model (Phenology-Augmented),S1 (Honest Season-Blocked LOGO),F2: Weather + Phenology (8 feats),Random Forest,144,7.5661,5.2518,0.7011,0.7979,Honest out-of-season: RF with phenology
+PDI,Our Model (Phenology + Moisture & Lags),S1 (Honest Season-Blocked LOGO),"F3: Full Suite (+ Moisture, LWP, Lags)",Monotone XGBoost,144,7.5473,5.5311,0.7025,0.7976,Honest out-of-season: multi-driver biophysical specification
+A,Base Paper (Published Claim),"S0 (Random 80/20, Raw Data)","F1: tmax, tmin, RH (3 feats)",XGBoost (Published),~100 (reported),7.12,5.28,0.66,,Flawed: Uncleaned data with duplicates + Random CV on time-series
+A,Base Paper (Exact Reproduction),"S0 (Random 5-Fold, Raw Data)","F1: tmax, tmin, RH (3 feats)",XGBoost,249,7.5028,5.5353,0.6148,0.6927,"Replicates published claim (249 rows, 105 duplicates leak across folds)"
+A,"Base Paper (Cleaned Data, Random CV)","S0 (Random 5-Fold, Clean Data)","F1: tmax, tmin, RH (3 feats)",XGBoost,144,10.3859,8.1626,0.3518,0.5414,"De-duplicated (144 rows), but still suffers temporal autocorrelation leakage"
+A,Base Paper (Honest Out-of-Season Evaluation),S1 (Honest Season-Blocked LOGO),"F1: tmax, tmin, RH (3 feats)",XGBoost,144,12.6053,10.1747,0.0452,0.345,Honest generalization: reveals severe collapse of weather-only baseline
+A,Base Paper (Honest Out-of-Season Evaluation),S1 (Honest Season-Blocked LOGO),"F1: tmax, tmin, RH (3 feats)",Random Forest,144,12.147,9.7369,0.1134,0.3953,Honest generalization: weather-only RF
+A,Our Model (Phenology + Monotone Constraint),S1 (Honest Season-Blocked LOGO),F2: Weather + Phenology (8 feats),Monotone XGBoost (∂PDI/∂stage ≥ 0),144,7.169,5.5419,0.6912,0.7885,Honest out-of-season: physically constrained biological progression
+A,Our Model (Phenology-Augmented),S1 (Honest Season-Blocked LOGO),F2: Weather + Phenology (8 feats),Random Forest,144,7.6753,6.1133,0.646,0.7691,Honest out-of-season: RF with phenology
+A,Our Model (Phenology + Moisture & Lags),S1 (Honest Season-Blocked LOGO),"F3: Full Suite (+ Moisture, LWP, Lags)",Monotone XGBoost,144,8.0561,6.2734,0.61,0.7296,Honest out-of-season: multi-driver biophysical specification

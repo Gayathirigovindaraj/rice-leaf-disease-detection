@@ -7,7 +7,7 @@ Produces (all written by this script):
   results/fig6_shap_stability_heatmap.png + phase7_shap_sanity_table.csv
 
 Scope: Figure 1, Figure 2, SHAP block-stability for the delta-PDI model and a
-physical-sanity table.  No advisory cards, no counterfactuals, no yield loss.
+physical-sanity table.  No extension recommendations, no counterfactuals, no yield loss.
 
 Notes
  * Figure 1 tier 1 uses 5-fold CV on the raw 249 rows (not the paper's 80/20
@@ -235,9 +235,17 @@ def figure6():
         for j in range(len(feats)):
             r = spearmanr(X[~te][:, j], sv[:, j])[0]
             direc[i, j] = 0.0 if np.isnan(r) else r
+    lobo_delta_r2 = float(r2_score(y, pred))
+    base_delta_r2 = float(r2_score(y, base_pred))
     print(f"[shap] leave-one-block-out R2 of delta-PDI model: "
-          f"{r2_score(y, pred):.3f};  season-mean baseline: "
-          f"{r2_score(y, base_pred):.3f}")
+          f"{lobo_delta_r2:.3f};  season-mean baseline: "
+          f"{base_delta_r2:.3f}")
+    import json
+    with open(f"{OUT}/phase7_delta_pdi_lobo_r2.json", "w", encoding="utf-8") as f:
+        json.dump({
+            "delta_pdi_lobo_r2": round(lobo_delta_r2, 3),
+            "season_mean_baseline_r2": round(base_delta_r2, 3)
+        }, f, indent=2)
 
     tau = np.eye(len(blocks))
     for i in range(len(blocks)):

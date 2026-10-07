@@ -256,12 +256,12 @@ def run_phase5_analysis(
 
 ### Key Scientific Findings:
 1. **Confirmation of the Paper's Anomaly:**
-   - In the paper's naive specification (Spec 1: `PDI ~ tmax + tmin + RH`), `tmax` has a steep negative coefficient of **$-2.3360$** ($p_{asymp} < 0.0001$, Webb wild bootstrap $p = 0.0108$, 95% CI: $[-3.20, -1.47]$).
+   - In the paper's naive specification (Spec 1: `PDI ~ tmax + tmin + RH`), `tmax` has a steep negative coefficient of **$-2.3360$** ($p_\\text{{asymp}} < 0.0001$, Webb wild bootstrap $p = 0.0108$, 95% CI: $[-3.20, -1.47]$).
 2. **Confounding Demolition & Weakening Evidence:**
-   - When ontogenetic `stage` and seasonal dummy `season_kharif` are introduced (Spec 3), the negative slope **shrinks by >57%** (from -2.3360 to -1.0022).
+   - When ontogenetic `stage` and seasonal dummy `season_kharif` are introduced (Spec 3), the negative slope **shrinks by >57%** (from -2.3360 to -1.0022). Stage and season (confounded with cultivar) explain the shrinkage of the tmax slope.
    - Statistical significance weakens to borderline under Webb wild cluster bootstrap ($p = 0.0483 \pm 0.0021$, borderline $p \approx 0.05$).
-   - When rainfall (`RF`) and Leaf Wetness Proxy (`LWP`, derived proxy) are included (Spec 4), the coefficient remains -1.0166 with borderline significance ($p = 0.0410 \pm 0.0020$, borderline $p \approx 0.05$).
-   - In the full physics specification (Spec 5: adding cumulative GDD and dewpoint depression derived proxy), tmax shrinks to -0.9082 and becomes borderline / non-significant under Webb bootstrap ($p = 0.0595 \pm 0.0024$, borderline $p \approx 0.05$).
+   - When rainfall (`RF`) and Leaf Wetness Proxy (`LWP`, derived proxy) are included (Spec 4), the coefficient changes by only 0.014 (from -1.0022 to -1.0166) with borderline significance ($p = 0.0410 \pm 0.0020$).
+   - In the full physics specification (Spec 5: adding cumulative GDD and dewpoint depression derived proxy), tmax shrinks to -0.9082 and is borderline under Webb bootstrap ($p = 0.0595 \pm 0.0024$).
    - **Agronomic Rewording:** The tmax coefficient is negative in every linear fit, but is an empirical association confounded by season and cultivar (cooler Rabi seasons coincide with Northeast Monsoon moisture, terminal epidemic maturity, and the highly susceptible cultivar BPT 5204). Specs 3–5 hover consistently in the borderline region ($p \sim 0.04–0.06$).
 
 ---
@@ -271,9 +271,8 @@ def run_phase5_analysis(
 Removing the monotonic crop growth trend within each individual season block shows:
 - **Mean Within-Block Partial Correlation $r(tmax, PDI)$:** **{detrend_info['mean_partial_r']:.4f}** ($\\pm {detrend_info['std_partial_r']:.4f}$)
 - Across several blocks (e.g. Block 1: $+0.267$, Block 6: $+0.070$), the relationship is **positive** or near zero.
-- The strong negative pooled coefficient was a direct manifestation of **Simpson's paradox / ecological confounding**:
-  - Rabi/winter seasons are cooler (exact pooled mean Tmax is $32.0^\\circ\\text{{C}}$ vs $36.0^\\circ\\text{{C}}$ in Kharif) but receive over $815–1,952\\text{{ mm}}$ of Northeast Monsoon precipitation, reaching terminal PDI $43–50\\%$.
-  - Pooling seasons without controlling for crop ontogeny and monsoon moisture falsely attributed disease severity to lower temperature.
+- The negative pooled coefficient reflects that Rabi/winter seasons are cooler (exact pooled mean Tmax is $32.0^\\circ\\text{{C}}$ vs $36.0^\\circ\\text{{C}}$ in Kharif) but receive over $815–1,952\\text{{ mm}}$ of Northeast Monsoon precipitation, reaching terminal PDI $43–50\\%$.
+- Stage and season (confounded with cultivar) explain this pattern; rain and LWP change the slope by only 0.014.
 
 ---
 

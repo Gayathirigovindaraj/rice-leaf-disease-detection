@@ -1,0 +1,14 @@
+target,model,validation_scheme,features,sample_size,rmse,mae,r2,kge,notes
+PDI,Base Paper (Published Table 2),Random 80/20 (Raw),"tmax, tmin, RH",not reported,7.7378,N/A,0.7046,N/A,"Published Table 2 claim; no MAE reported. Accuracy is consistent with random split on duplicated file, not proven."
+PDI,Base Paper (Raw 249 Reproduction),Random 5-Fold (Raw 249),"tmax, tmin, RH",249,7.807,5.6385,0.6827,0.7522,Random 5-fold CV on 249 rows with 105 duplicated records
+PDI,Base Paper (Clean 144 Random CV),Random 5-Fold (Clean 144),"tmax, tmin, RH",144,10.153,7.5304,0.4617,0.6373,Random 5-fold CV on 144 clean rows (temporal autocorrelation leakage across folds)
+PDI,Base Paper Baseline (S1 Honest),Leave-One-Season-Out (S1),"tmax, tmin, RH",144,11.7323,8.919,0.2812,0.535,Weather-only baseline out-of-season generalization collapse
+PDI,Seasonal Climatology Baseline (M0),Leave-One-Season-Out (S1),"stage, season_kharif (training interpolation)",144,6.2604,4.5654,0.7953,0.8885,Seasonal climatology baseline performs similarly to ML models
+PDI,Stage Only (M1),Leave-One-Season-Out (S1),stage,144,8.5288,6.6402,0.6201,0.6582,Crop ontogeny alone achieves out-of-season skill
+PDI,Stage + Season Model (M2),Leave-One-Season-Out (S1),"stage, season_kharif",144,6.2457,4.5792,0.7963,0.8819,Gain comes from adding crop stage and season; climatology baseline performs similarly
+PDI,Stage + Season + Weather (M3),Leave-One-Season-Out (S1),"stage, season_kharif, tmax, tmin, RH",144,7.5771,5.5471,0.7002,0.8064,Adding weather to stage+season does not improve out-of-season skill
+A,Base Paper (Published Table 2),Random 80/20 (Raw),"tmax, tmin, RH",not reported,7.0661,N/A,0.6592,N/A,"Published Table 2 claim; no MAE reported. Accuracy is consistent with random split on duplicated file, not proven."
+A,Base Paper (Raw 249 Reproduction),Random 5-Fold (Raw 249),"tmax, tmin, RH",249,7.5028,5.5353,0.6148,0.6927,Random 5-fold CV on 249 rows with 105 duplicated records
+A,Base Paper (Clean 144 Random CV),Random 5-Fold (Clean 144),"tmax, tmin, RH",144,10.3859,8.1626,0.3518,0.5414,Random 5-fold CV on 144 clean rows
+A,Base Paper Baseline (S1 Honest),Leave-One-Season-Out (S1),"tmax, tmin, RH",144,12.6053,10.1747,0.0452,0.345,Weather-only baseline out-of-season generalization collapse
+A,Stage + Season Model (M2),Leave-One-Season-Out (S1),"stage, season_kharif",144,6.5074,5.3883,0.7455,0.8447,Gain comes from adding crop stage and season

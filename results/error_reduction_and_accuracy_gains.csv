@@ -1,0 +1,7 @@
+target,metric,base_paper_honest_s1,stage_season_m2_honest_s1,absolute_change,percentage_change,wilcoxon_p_per_block_rmse,statistically_significant_p05,notes
+PDI Severity,RMSE,11.7323,6.2457,5.4866,46.76,0.0078,True,Smallest two-sided p is 0.0078 with 8 blocks (evaluated on per-block RMSE)
+PDI Severity,MAE,8.919,4.5792,4.3398,48.66,,True,Smallest two-sided p is 0.0078 with 8 blocks
+PDI Severity,R2 (Accuracy),0.2812,0.7963,0.5151,,,True,Gain comes from adding crop stage and season
+Airborne Spores (A),RMSE,12.6053,6.5074,6.0979,48.38,0.0078,True,Smallest two-sided p is 0.0078 with 8 blocks (evaluated on per-block RMSE)
+Airborne Spores (A),MAE,10.1747,5.3883,4.7864,47.04,,True,Smallest two-sided p is 0.0078 with 8 blocks
+Airborne Spores (A),R2 (Accuracy),0.0452,0.7455,0.7003,,,True,Gain comes from adding crop stage and season

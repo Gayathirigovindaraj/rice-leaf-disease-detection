@@ -3,7 +3,7 @@
     "seed": 42,
     "data_file": "data/processed/features_F3.csv",
     "data_sha256": "3284b03123839c8440f1f9923769f0fa78a418be082b4af25222289da610e2fa",
-    "git_commit": "3d5e04de6f6578821939b7562fe3c0f8147e82a3",
+    "git_commit": "a976f566f8ee72a5cff2239c92721542859f34ce",
     "learner": "LinearRegression (OLS) + Leave-One-Season-Out (S1 CV)",
     "permutation_type": "Within-block shuffling of RF_lag1 (10,000 iterations)",
     "bootstrap_type": "Cluster / Block-bootstrap resampling 8 blocks with replacement (2,000 iterations)"

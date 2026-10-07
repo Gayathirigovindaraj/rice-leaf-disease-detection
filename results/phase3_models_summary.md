@@ -77,7 +77,7 @@
 1. **Impact of Phenology and Moisture (F1 vs. F2/F3 under S1):**
    - Under honest season-blocked CV ($S_1$), adding phenology (F2: crop stage, GDD) and moisture drivers (F3: rainfall, dewpoint depression, leaf wetness proxy, within-block lags) dramatically improves disease severity ($PDI$) prediction over the baseline weather features alone.
 2. **Monotone Constraint Performance:**
-   - Enforcing $\partial PDI / \partial \text{stage} \ge 0$ maintains high predictive accuracy while guaranteeing physically realistic, monotonic crop-stage progression.
+   - Enforcing $\partial PDI / \partial \text{stage} \ge 0$ maintains high predictive accuracy while enforcing physically realistic, monotonic crop-stage progression.
 3. **Mechanistic-Lite Logistic ODE:**
    - The logistic growth ODE ($dD/dt = r_0 f_T \sigma D (1 - D/K)$) demonstrates strong out-of-season trajectory tracking directly from biophysical temperature and moisture suitability.
 4. **Leakage Verification:**

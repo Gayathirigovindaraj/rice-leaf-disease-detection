@@ -1,5 +1,5 @@
 """
-Commit everything and (re)create the phase7-done tag using dulwich
+Commit everything and (re)create the paper-final tag using dulwich
 (git.exe is not installed on this machine).  Run from d:\\capstone:
 
     python -u freeze_stage1.py
@@ -15,8 +15,8 @@ from dulwich.repo import Repo
 
 REPO = "."
 AUTHOR = b"mailt <mailt@localhost>"
-TAG = b"phase7-done"
-MESSAGE = b"Phase 7 figures and verified reruns"
+TAG = b"paper-final"
+MESSAGE = b"Final paper tables, anchored analysis, cleanup"
 
 
 def keep(path):
