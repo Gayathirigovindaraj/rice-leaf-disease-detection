@@ -1,0 +1,88 @@
+{
+  "benchmark_metadata": {
+    "timestamp": "2026-10-07T15:37:27+0530",
+    "model_checkpoint": "best_rice_model.pth",
+    "architecture": "ResNet-50",
+    "dataset_path": "dataset\\val",
+    "compute_device": "cpu",
+    "batch_size": 16,
+    "total_images_evaluated": 60,
+    "evaluation_duration_seconds": 2.619,
+    "latency_ms_per_image": 43.64
+  },
+  "aggregate_metrics": {
+    "overall_accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "weighted_precision": 1.0,
+    "weighted_recall": 1.0,
+    "weighted_f1": 1.0
+  },
+  "per_class_metrics": {
+    "Bacterial Leaf Blight": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 15
+    },
+    "Brown Spot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 15
+    },
+    "Leaf Smut": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 15
+    },
+    "Healthy Rice Leaf": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 15
+    }
+  },
+  "confusion_matrix": {
+    "classes": [
+      "Bacterial Leaf Blight",
+      "Brown Spot",
+      "Leaf Smut",
+      "Healthy Rice Leaf"
+    ],
+    "matrix": [
+      [
+        15,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        15,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        15,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        15
+      ]
+    ]
+  },
+  "artifacts_generated": {
+    "Confusion Matrix Heatmap": "results\\confusion_matrix.png",
+    "Per-Class F1 Bar Chart": "results\\per_class_f1.png",
+    "Grad-CAM XAI Diagnostic Grid": "results\\xai_validation_grid.png",
+    "Evaluation Metrics JSON": "results\\evaluation_metrics.json"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "input_image": "D:\\capstone\\sample_rice_leaf.jpg",
+  "output_overlay_path": "D:\\capstone\\results\\gradcam_overlay_sample_rice_leaf.jpg",
+  "prediction": {
+    "predicted_class": "Blast",
+    "predicted_class_index": 3,
+    "confidence_pct": 31.48,
+    "all_class_probabilities": {
+      "Bacterial Leaf Blight": 0.18505486845970154,
+      "Brown Spot": 0.2690846920013428,
+      "Leaf Smut": 0.2310551106929779,
+      "Healthy Rice Leaf": 0.3148052990436554
+    },
+    "target_layer": "ResNet50.Bottleneck (layer4[-1])"
+  },
+  "severity": {
+    "affected_percentage": 35.74,
+    "severity_grade": 5,
+    "severity_category": "High",
+    "grade_description": "Coalescing lesions covering 26-50% of leaf area",
+    "total_leaf_pixels": 10137,
+    "lesion_pixels": 3623,
+    "estimation_mode": "CAM-Guided Segmentation"
+  },
+  "yield_loss": {
+    "disease_detected": "Rice Blast (Pyricularia oryzae)",
+    "growth_stage": "Panicle Initiation",
+    "stage_sensitivity_factor": 1.35,
+    "severity_percentage": 35.74,
+    "severity_grade": 5,
+    "severity_category": "High",
+    "expected_yield_loss_pct": 50.8,
+    "yield_loss_range_pct": [
+      41.6,
+      60.9
+    ],
+    "risk_classification": "Critical Risk (Severe Emergency)",
+    "weather_risk_multiplier": 1.25,
+    "weather_diagnostic_notes": [
+      "Temperature (24.5 deg C) within optimum pathogen virulence range [20.0-28.0 deg C]",
+      "High Relative Humidity (92.0%) promotes active spore germination and droplet transmission",
+      "Recent rainfall (25.0 mm) provides persistent leaf wetness required for penetration"
+    ],
+    "icar_management_advisory": {
+      "chemical": "Spray Tricyclazole 75% WP @ 0.6 g/L or Isoprothiolane 40% EC @ 1.5 mL/L or Kasugamycin 3% SL @ 2.0 mL/L.",
+      "cultural": "Avoid excessive top-dressing of nitrogenous fertilizers. Maintain uniform 2-3 cm water level; avoid draining field completely during blast epidemics."
+    }
+  },
+  "environmental_conditions": {
+    "temperature_c": 24.5,
+    "relative_humidity_pct": 92.0,
+    "rainfall_mm": 25.0,
+    "growth_stage": "Panicle Initiation"
+  }
+}

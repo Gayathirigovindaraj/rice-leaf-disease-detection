@@ -61,7 +61,6 @@ After deduplication to the 144 unique weekly observations, the dataset partition
 - **Rabi (Samba / Thaladi):** ~17 weeks, lower temperatures (mean Tmax 31.57–32.42 °C; pooled mean 32.00 °C), intense North-East monsoon rainfall (815.1–1952.3 mm total; pooled mean 1281.3 mm), severe terminal PDI (43.56–49.56%). Sown with susceptible cultivar BPT 5204.
 - Kharif and Rabi differ in temperature, rainfall, cultivar and disease level; these are confounded.
 
-
 ---
 
 ## 4. NASA POWER Climate Benchmark

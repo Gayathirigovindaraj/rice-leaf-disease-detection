@@ -1,0 +1,54 @@
+{
+  "input_image": "D:\\capstone\\sample_rice_leaf.jpg",
+  "output_overlay_path": "D:\\capstone\\results\\test_artifacts\\gradcam_overlay_sample_rice_leaf.jpg",
+  "prediction": {
+    "predicted_class": "Brown Spot",
+    "predicted_class_index": 1,
+    "confidence_pct": 85.1,
+    "all_class_probabilities": {
+      "Bacterial Leaf Blight": 0.06902430951595306,
+      "Brown Spot": 0.8510435819625854,
+      "Leaf Smut": 0.07806742191314697,
+      "Healthy Rice Leaf": 0.0018646877724677324
+    },
+    "target_layer": "ResNet50.Bottleneck (layer4[-1])"
+  },
+  "severity": {
+    "affected_percentage": 29.71,
+    "severity_grade": 5,
+    "severity_category": "High",
+    "grade_description": "Coalescing lesions covering 26-50% of leaf area",
+    "total_leaf_pixels": 10137,
+    "lesion_pixels": 3012,
+    "estimation_mode": "CAM-Guided Segmentation"
+  },
+  "yield_loss": {
+    "disease_detected": "Brown Spot (Bipolaris oryzae)",
+    "growth_stage": "Panicle Initiation",
+    "stage_sensitivity_factor": 1.35,
+    "severity_percentage": 29.71,
+    "severity_grade": 5,
+    "severity_category": "High",
+    "expected_yield_loss_pct": 12.8,
+    "yield_loss_range_pct": [
+      10.5,
+      15.4
+    ],
+    "risk_classification": "Moderate Risk",
+    "weather_risk_multiplier": 1.2,
+    "weather_diagnostic_notes": [
+      "Temperature (28.5 deg C) within optimum pathogen virulence range [24.0-32.0 deg C]",
+      "High Relative Humidity (87.0%) promotes active spore germination and droplet transmission"
+    ],
+    "icar_management_advisory": {
+      "chemical": "Spray Propiconazole 25% EC @ 1.0 mL/L or Mancozeb 75% WP @ 2.0 g/L or Azoxystrobin 18.2% + Difenoconazole 11.4% SC @ 1.0 mL/L.",
+      "cultural": "Correct soil potash and micronutrient deficiencies (foliar spray of 0.5% ZnSO4 + 1.0% Urea). Avoid moisture stress periods."
+    }
+  },
+  "environmental_conditions": {
+    "temperature_c": 28.5,
+    "relative_humidity_pct": 87.0,
+    "rainfall_mm": 14.0,
+    "growth_stage": "Panicle Initiation"
+  }
+}
