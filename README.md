@@ -1,3 +1,4 @@
+<img width="1555" height="950" alt="streamlit_output" src="https://github.com/user-attachments/assets/5ef1dcd7-49f3-4771-8df5-6f19bc4be2ae" />
 # Explainable AI-Based Early Warning System for Rice Disease and Yield Loss Prediction in Indian Agriculture
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
