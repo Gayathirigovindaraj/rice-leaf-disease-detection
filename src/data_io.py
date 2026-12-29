@@ -113,6 +113,27 @@ def generate_audit_report(audit: Dict[str, Any], output_md: str = "results/audit
             f"{b['pdi_start']} - {b['pdi_max']} | {b['a_max']} | {b['tmax_mean']} | "
             f"{b['tmin_mean']} | {b['rh_mean']} | {b['rf_total']} mm |"
         )
+    k_blocks = [b for b in audit["block_summaries"] if b["season"] == "Kharif"]
+    r_blocks = [b for b in audit["block_summaries"] if b["season"] == "Rabi"]
+    
+    k_tmax_min = min(b["tmax_mean"] for b in k_blocks)
+    k_tmax_max = max(b["tmax_mean"] for b in k_blocks)
+    k_tmax_mean = float(np.mean([b["tmax_mean"] for b in k_blocks]))
+    k_rf_min = min(b["rf_total"] for b in k_blocks)
+    k_rf_max = max(b["rf_total"] for b in k_blocks)
+    k_rf_mean = float(np.mean([b["rf_total"] for b in k_blocks]))
+    k_pdi_min = min(b["pdi_max"] for b in k_blocks)
+    k_pdi_max = max(b["pdi_max"] for b in k_blocks)
+    
+    r_tmax_min = min(b["tmax_mean"] for b in r_blocks)
+    r_tmax_max = max(b["tmax_mean"] for b in r_blocks)
+    r_tmax_mean = float(np.mean([b["tmax_mean"] for b in r_blocks]))
+    r_rf_min = min(b["rf_total"] for b in r_blocks)
+    r_rf_max = max(b["rf_total"] for b in r_blocks)
+    r_rf_mean = float(np.mean([b["rf_total"] for b in r_blocks]))
+    r_pdi_min = min(b["pdi_max"] for b in r_blocks)
+    r_pdi_max = max(b["pdi_max"] for b in r_blocks)
+    
     blocks_table = "\n".join(block_rows)
     
     report = f"""# Phase 0 Data Acquisition & Audit Report
@@ -160,9 +181,9 @@ After deduplication to the 144 unique weekly observations, the dataset partition
 {blocks_table}
 
 ### Biological & Agronomic Confirmation:
-- **Kharif (Kuruvai):** ~18 weeks (22 in 2019), high temperatures (mean Tmax 35.8–36.6 °C), lower rainfall (75–190 mm total), lower terminal PDI (14.0–28.5%).
-- **Rabi (Samba / Thaladi):** ~17 weeks, lower temperatures (mean Tmax 30.6–32.8 °C), intense North-East monsoon rainfall (600–1600 mm total), severe terminal PDI (43.6–49.6%).
-- This stark contrast explains why `tmax` showed negative coefficients in naive regressions (G3): Rabi has cooler temperatures but much higher humidity, rain, and disease!
+- **Kharif (Kuruvai):** ~18 weeks (22 in 2019), high temperatures (mean Tmax {k_tmax_min:.2f}–{k_tmax_max:.2f} °C; pooled mean {k_tmax_mean:.2f} °C), lower rainfall ({k_rf_min:.1f}–{k_rf_max:.1f} mm total; pooled mean {k_rf_mean:.1f} mm), lower terminal PDI ({k_pdi_min:.2f}–{k_pdi_max:.2f}%). Sown with cultivar ADT 43.
+- **Rabi (Samba / Thaladi):** ~17 weeks, lower temperatures (mean Tmax {r_tmax_min:.2f}–{r_tmax_max:.2f} °C; pooled mean {r_tmax_mean:.2f} °C), intense North-East monsoon rainfall ({r_rf_min:.1f}–{r_rf_max:.1f} mm total; pooled mean {r_rf_mean:.1f} mm), severe terminal PDI ({r_pdi_min:.2f}–{r_pdi_max:.2f}%). Sown with susceptible cultivar BPT 5204.
+- Kharif and Rabi differ in temperature, rainfall, cultivar and disease level; these are confounded.
 
 ---
 
